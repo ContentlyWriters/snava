@@ -17,7 +17,7 @@ export const metadata: Metadata = pageSeo({
 });
 
 // Re-check Judge.me for new reviews every hour.
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export default async function GiftBoxPage() {
   const reviews = await getProductReviews("snava-gift-box");

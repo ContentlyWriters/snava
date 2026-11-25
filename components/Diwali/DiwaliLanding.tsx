@@ -55,7 +55,7 @@ export default function DiwaliLanding() {
     {
       q: "Do I need a coupon code?",
       a: onSale
-        ? `No. The extra ${SALE.percent}% comes off automatically at checkout. It can't be combined with other coupon codes.`
+        ? `No. The extra ₹${SALE.flatOff} comes off automatically at checkout. It can't be combined with other coupon codes.`
         : "No code needed. The prices you see are the prices you pay.",
     },
     { q: "Is Cash on Delivery available?", a: "Yes, you can pay with Cash on Delivery or online at checkout." },
@@ -108,7 +108,7 @@ export default function DiwaliLanding() {
             >
               <span aria-hidden>🪔</span>
               <span className="text-[0.62rem] font-bold uppercase tracking-[0.2em]" style={{ color: "#FED68C" }}>
-                {onSale ? `${SALE.name} · Extra ${SALE.percent}% off everything` : "The Classic Duo"}
+                {onSale ? `${SALE.name} · Extra ₹${SALE.flatOff} off everything` : "The Classic Duo"}
               </span>
             </div>
 
@@ -120,7 +120,7 @@ export default function DiwaliLanding() {
             </h1>
             <p className="text-base md:text-lg font-light leading-relaxed mb-8 max-w-xl" style={{ color: "rgba(243,236,226,0.72)" }}>
               Both Snava flavours, Earth Crunch and Smoked Cacao, in one gift box: The Classic Duo.
-              {onSale && <> Extra {SALE.percent}% off, applied automatically at checkout.</>}
+              {onSale && <> Extra ₹{SALE.flatOff} off, applied automatically at checkout.</>}
             </p>
 
             {onSale && (
@@ -209,7 +209,7 @@ export default function DiwaliLanding() {
           className="font-[family-name:var(--font-playfair)] font-bold text-[#3d1c08] text-center leading-tight mb-3"
           style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)" }}
         >
-          Single jars{onSale ? `, ${SALE.percent}% off too` : ""}
+          Single jars{onSale ? `, ₹${SALE.flatOff} off too` : ""}
         </h2>
         <p className="text-center text-sm text-[#6F371E]/70 mb-10">Any two jars ship free.</p>
 
@@ -287,7 +287,7 @@ export default function DiwaliLanding() {
               Make this Diwali a little more real.
             </h2>
             <p className="text-sm" style={{ color: "rgba(243,236,226,0.65)" }}>
-              {onSale ? `Extra ${SALE.percent}% off ends ${SALE.endsLabel}.` : "Both flavours, one box."}
+              {onSale ? `Extra ₹${SALE.flatOff} off ends ${SALE.endsLabel}.` : "Both flavours, one box."}
             </p>
           </div>
           <button

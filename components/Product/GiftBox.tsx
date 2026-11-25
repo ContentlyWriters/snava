@@ -174,7 +174,7 @@ export default function GiftBox({
 
             {onSale && (
               <p className="mt-5 text-[0.72rem] font-semibold uppercase tracking-wider" style={{ color: "#FED68C" }}>
-                🪔 {SALE.name}: extra {SALE.percent}% off, no code needed · ends {SALE.endsLabel}
+                {SALE.emoji} {SALE.name}: flat ₹{SALE.flatOff} off, no code needed · ends {SALE.endsLabel}
               </p>
             )}
 

@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 import { SALE, effectivePrice, formatINR, isSaleActive } from "@/lib/sale";
+import FreeDeliveryNote from "@/components/Shop/FreeDeliveryNote";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
 
 const SMOKED_CACAO_VARIANT_GID = "gid://shopify/ProductVariant/51358603510066";
@@ -251,9 +252,9 @@ export default function ProductPage() {
                 <span className="line-through text-sm" style={{ color: "rgba(243,236,226,0.35)" }}>₹{totalMrp}</span>
                 <span
                   className="text-[0.58rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5"
-                  style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#4ade80" }}
+                  style={onSale ? { background: "#E11D2E", color: "#ffffff" } : { background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#4ade80" }}
                 >
-                  {onSale ? `🪔 Extra ${SALE.percent}% off` : `${DISCOUNT_PCT}% OFF`}
+                  {onSale ? `${SALE.emoji} Flat ₹${SALE.flatOff} off` : `${DISCOUNT_PCT}% OFF`}
                 </span>
               </div>
               <div className="flex items-baseline gap-3">
@@ -272,6 +273,7 @@ export default function ProductPage() {
                   / 500g
                 </span>
               </div>
+              <FreeDeliveryNote total={totalPrice} />
             </div>
 
             {/* Qty + CTA — side by side */}
@@ -315,7 +317,7 @@ export default function ProductPage() {
               style={{ color: "#8FD4F1" }}
             >
               {onSale ? (
-                <><span>🪔</span> {SALE.name}: extra {SALE.percent}% off, no code needed</>
+                <><span>{SALE.emoji}</span> {SALE.name}: flat ₹{SALE.flatOff} off, no code needed</>
               ) : (
                 <><span>🎉</span> New Customer? Use SNAVA10 for 10% Off</>
               )}
@@ -385,8 +387,8 @@ export default function ProductPage() {
               <div className="flex items-center gap-2.5 mb-1.5">
                 <span className="text-[0.65rem] font-semibold uppercase tracking-widest" style={{ color: "rgba(243,236,226,0.35)" }}>MRP</span>
                 <span className="line-through text-sm" style={{ color: "rgba(243,236,226,0.35)" }}>₹{totalMrp}</span>
-                <span className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5" style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#4ade80" }}>
-                  {onSale ? `🪔 Extra ${SALE.percent}% off` : `${DISCOUNT_PCT}% OFF`}
+                <span className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5" style={onSale ? { background: "#E11D2E", color: "#ffffff" } : { background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#4ade80" }}>
+                  {onSale ? `${SALE.emoji} Flat ₹${SALE.flatOff} off` : `${DISCOUNT_PCT}% OFF`}
                 </span>
               </div>
               <div className="flex items-baseline gap-3">
@@ -400,6 +402,7 @@ export default function ProductPage() {
                 </span>
                 <span className="text-[0.78rem] font-light" style={{ color: "rgba(243,236,226,0.35)", letterSpacing: "0.06em" }}>/ 500g</span>
               </div>
+              <FreeDeliveryNote total={totalPrice} />
             </div>
 
             <div className="flex items-center gap-4 mb-6">
@@ -435,7 +438,7 @@ export default function ProductPage() {
               style={{ color: "#8FD4F1" }}
             >
               {onSale ? (
-                <><span>🪔</span> {SALE.name}: extra {SALE.percent}% off, no code needed</>
+                <><span>{SALE.emoji}</span> {SALE.name}: flat ₹{SALE.flatOff} off, no code needed</>
               ) : (
                 <><span>🎉</span> New Customer? Use SNAVA10 for 10% Off</>
               )}

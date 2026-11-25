@@ -23,7 +23,7 @@ const readClock = () => Math.floor(Date.now() / 1000);
 const readServerClock = () => null;
 
 /** Live countdown to the end of the sale. */
-export default function SaleCountdown({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export default function SaleCountdown({ tone = "dark" }: { tone?: "dark" | "light" | "red" }) {
   const nowSec = useSyncExternalStore(subscribeToClock, readClock, readServerClock);
 
   if (nowSec === null) return <div className="h-[62px]" aria-hidden />;
@@ -31,11 +31,13 @@ export default function SaleCountdown({ tone = "dark" }: { tone?: "dark" | "ligh
   const t = remaining(nowSec * 1000);
   if (t.done) return null;
 
-  const cell = tone === "dark"
+  const cell = tone === "red"
+    ? { background: "rgba(225,29,46,0.12)", border: "1px solid rgba(225,29,46,0.45)" }
+    : tone === "dark"
     ? { background: "rgba(254,214,140,0.1)", border: "1px solid rgba(254,214,140,0.25)" }
     : { background: "rgba(111,55,30,0.06)", border: "1px solid rgba(111,55,30,0.15)" };
-  const numColor = tone === "dark" ? "#FED68C" : "#6F371E";
-  const lblColor = tone === "dark" ? "rgba(243,236,226,0.45)" : "rgba(111,55,30,0.55)";
+  const numColor = tone === "red" ? "#FFFFFF" : tone === "dark" ? "#FED68C" : "#6F371E";
+  const lblColor = tone === "red" ? "rgba(255,255,255,0.5)" : tone === "dark" ? "rgba(243,236,226,0.45)" : "rgba(111,55,30,0.55)";
 
   const parts: [number, string][] = [
     [t.days, "Days"],

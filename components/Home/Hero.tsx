@@ -95,7 +95,6 @@ export default function Hero() {
           <div className="text-center lg:text-left order-2 lg:order-1">
             <p
               className="text-[#8FD4F1] text-[0.65rem] lg:text-[0.75rem] font-semibold uppercase tracking-[0.35em] mb-4 lg:mb-6"
-              style={{ animation: "fadeUp 0.8s 0.3s both" }}
             >
               NOW IT GROWS BACK.
             </p>
@@ -104,7 +103,6 @@ export default function Hero() {
               className="font-[family-name:var(--font-playfair)] font-black leading-[0.88] tracking-tight text-[#F3ECE2] mb-6"
               style={{
                 fontSize: "clamp(3rem, 6vw, 8rem)",
-                animation: "fadeUp 0.9s 0.5s both",
               }}
             >
               The Best
@@ -118,13 +116,11 @@ export default function Hero() {
             </h1>
             <p
               className="text-[#F3ECE2] font-light max-w-md lg:max-w-lg mx-auto lg:mx-0 mb-3 leading-relaxed text-sm md:text-base lg:text-lg"
-              style={{ animation: "fadeUp 0.9s 0.7s both" }}
             >
               Feed your Best Self.
             </p>
             <p
               className="text-[#F3ECE2]/70 font-light max-w-sm lg:max-w-lg mx-auto lg:mx-0 mb-8 lg:mb-10 leading-relaxed text-sm md:text-base lg:text-lg"
-              style={{ animation: "fadeUp 0.9s 0.7s both" }}
             >
               High Protein, 100% Natural Peanut Butter — Crafted for India
             </p>
@@ -132,7 +128,6 @@ export default function Hero() {
             {/* Buttons — mobile pe full width stack, desktop pe side by side */}
             <div
               className="flex flex-col sm:flex-row gap-3 lg:gap-4 items-center lg:items-start justify-center lg:justify-start px-4 sm:px-0"
-              style={{ animation: "fadeUp 0.9s 0.9s both" }}
             >
               <Link
                 href="#products"

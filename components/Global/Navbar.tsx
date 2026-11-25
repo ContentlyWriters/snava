@@ -81,21 +81,20 @@ export default function Navbar() {
   return (
     <>
       {/* Announcement Bar (home page only).
-          During the Diwali sale it promotes the sale instead of SNAVA10,
+          During a sale (lib/sale.ts) it promotes the sale instead of SNAVA10,
           because SNAVA10 can't be combined with the sale discount.
           It switches back to SNAVA10 by itself when the sale ends. */}
       {isHome && (
         <div
           className="fixed top-0 left-0 right-0 z-[60] h-9 flex items-center justify-center px-4 text-center"
-          style={{ background: "#3d1c08" }}
+          style={{ background: isSaleActive() ? "#0B0B0B" : "#3d1c08" }}
         >
           {isSaleActive() ? (
             <Link
-              href="/diwali"
-              className="text-[10.5px] md:text-xs font-semibold tracking-wide"
-              style={{ color: "#FED68C" }}
+              href="/#products"
+              className="text-[10.5px] md:text-xs font-semibold tracking-wide text-white"
             >
-              🪔 {SALE.name}: <span className="underline decoration-dotted underline-offset-2">Extra {SALE.percent}% OFF</span> everything, no code needed →
+              {SALE.emoji} BLACK FRIDAY: <span className="font-bold" style={{ color: "#FF3B3B" }}>FLAT ₹{SALE.flatOff} OFF</span> everything · no code needed →
             </Link>
           ) : (
             <p

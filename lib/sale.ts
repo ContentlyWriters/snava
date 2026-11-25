@@ -1,31 +1,45 @@
 // lib/sale.ts
 // Single source of truth for site-wide sales shown on the frontend.
 //
-// The actual discount is applied by Shopify, not by this file: there's an
-// automatic discount in Shopify Admin called "Diwali Sale - 15% Off" with the
-// same percentage and the same start/end time. This file only controls what
-// the website DISPLAYS. If you change the dates or percentage, change them in
-// both places so the site and checkout keep showing the same price.
+// The actual discount is applied by Shopify, not by this file: there must be
+// an automatic discount in Shopify Admin with the same amount and the same
+// start/end time. This file only controls what the website DISPLAYS. If you
+// change the dates or amount, change them in both places so the site and
+// checkout keep showing the same price.
 //
 // Everything sale-related on the site (prices, badges, the announcement bar,
-// the homepage Diwali banner) switches off by itself once endsAt passes —
-// no redeploy needed.
+// the homepage sale banner) switches on and off by itself at startsAt/endsAt.
+//
+// Black Friday 2026: flat ₹50 off every product (each jar and each box), and
+// free delivery from ₹400 instead of ₹440. Both match automatic discounts in
+// Shopify Admin with the same dates.
+
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/products";
 
 export const SALE = {
-  name: "Diwali Sale",
-  percent: 15,
-  startsAt: new Date("2026-10-24T00:00:00Z"), // 24 Oct 2026, 5:30 AM IST
-  endsAt: new Date("2026-11-08T18:29:59Z"), // 8 Nov 2026, 11:59 PM IST
-  endsLabel: "8 Nov, 11:59 PM",
+  name: "Black Friday Sale",
+  /** Rupees off each item (each jar, each gift box). */
+  flatOff: 50,
+  /** Free delivery from this order amount while the sale runs (normally ₹440). */
+  freeShippingFrom: 400,
+  emoji: "🖤",
+  startsAt: new Date("2026-11-25T18:30:00Z"), // 26 Nov 2026, 12:00 AM IST
+  endsAt: new Date("2026-11-30T18:29:59Z"), // 30 Nov 2026, 11:59 PM IST
+  endsLabel: "30 Nov, 11:59 PM",
 } as const;
+
+/** Order amount (after discounts) from which delivery is free right now. */
+export function freeShippingThreshold(now: Date = new Date()): number {
+  return isSaleActive(now) ? SALE.freeShippingFrom : FREE_SHIPPING_THRESHOLD;
+}
 
 export function isSaleActive(now: Date = new Date()): boolean {
   return now >= SALE.startsAt && now <= SALE.endsAt;
 }
 
-/** Price after the sale discount, rounded to paise exactly like Shopify does. */
+/** Price of one item after the sale discount. */
 export function salePrice(price: number): number {
-  return Math.round(price * (100 - SALE.percent)) / 100;
+  return Math.max(0, price - SALE.flatOff);
 }
 
 /** The price a customer actually pays right now for a given list price. */

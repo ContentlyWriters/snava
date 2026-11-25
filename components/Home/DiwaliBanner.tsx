@@ -1,57 +1,92 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { SALE, formatINR, isSaleActive, salePrice } from "@/lib/sale";
-import { GIFT_BOX } from "@/lib/products";
-import GiftBoxVisual from "@/components/Shop/GiftBoxVisual";
+import { CACAO_BOX, DESERT_CACAO, EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO } from "@/lib/products";
 import SaleCountdown from "@/components/Shop/SaleCountdown";
 
-/** Homepage strip promoting the Diwali sale. Disappears by itself when the sale ends. */
+// Homepage sale banner (black + red Black Friday look). The file keeps its old
+// name so the homepage import doesn't change. It shows only while the sale in
+// lib/sale.ts is running and disappears by itself when it ends.
+const RED = "#E11D2E";
+const ITEMS = [DESERT_CACAO, SMOKED_CACAO, EARTH_CRUNCH, CACAO_BOX, GIFT_BOX];
+
 export default function DiwaliBanner() {
   if (!isSaleActive()) return null;
 
   return (
-    <section className="px-5 md:px-12 pt-10 md:pt-14 max-w-7xl mx-auto">
+    <section className="px-5 md:px-12 pt-10 md:pt-14 max-w-7xl mx-auto" aria-label={SALE.name}>
       <div
-        className="relative overflow-hidden rounded-[28px] grid md:grid-cols-[1.4fr_1fr] items-center"
+        className="relative overflow-hidden rounded-[28px] grid md:grid-cols-[1.35fr_1fr] items-center"
         style={{
-          background:
-            "radial-gradient(ellipse at 85% 50%, rgba(254,214,140,0.22) 0%, rgba(254,214,140,0) 60%), #6F371E",
+          background: `radial-gradient(ellipse at 80% 45%, rgba(225,29,46,0.35) 0%, rgba(225,29,46,0) 60%), #0B0B0B`,
         }}
       >
-        <div className="px-7 py-9 md:px-12 md:py-12 order-2 md:order-1">
-          <p className="text-[0.64rem] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: "#FED68C" }}>
-            🪔 {SALE.name} · ends {SALE.endsLabel}
+        <div className="px-6 py-9 md:px-12 md:py-12 order-2 md:order-1">
+          <p className="text-[0.66rem] font-bold uppercase tracking-[0.25em] mb-3" style={{ color: RED }}>
+            {SALE.emoji} Black Friday · 26–30 Nov
           </p>
           <h2
-            className="font-[family-name:var(--font-playfair)] font-bold text-[#F3ECE2] leading-tight mb-3"
-            style={{ fontSize: "clamp(1.8rem, 3.6vw, 2.8rem)" }}
+            className="font-[family-name:var(--font-playfair)] font-black text-white leading-[0.95] mb-3"
+            style={{ fontSize: "clamp(2.4rem, 5vw, 4rem)" }}
           >
-            Extra {SALE.percent}% off everything.
+            Flat <span style={{ color: RED }}>₹{SALE.flatOff} off</span>
+            <br />
+            everything.
           </h2>
-          <p className="text-sm md:text-base mb-6 max-w-md" style={{ color: "rgba(243,236,226,0.72)" }}>
-            New: The Classic Duo gift box, both flavours together, now {formatINR(salePrice(GIFT_BOX.price))}{" "}
-            <span className="line-through opacity-60">{formatINR(GIFT_BOX.price)}</span>. No code needed.
+          <p className="text-sm md:text-base mb-6" style={{ color: "rgba(255,255,255,0.65)" }}>
+            Every jar, every box. No code needed.
           </p>
+
+          <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mb-7 max-w-lg">
+            {ITEMS.map((it) => (
+              <li key={it.key}>
+                <Link
+                  href={it.href}
+                  className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2 hover:border-white/30 transition-colors"
+                >
+                  <span className="text-sm text-white/85">{it.name}</span>
+                  <span className="whitespace-nowrap">
+                    <span className="text-xs text-white/40 line-through mr-2">{formatINR(it.price)}</span>
+                    <span className="font-bold text-white">{formatINR(salePrice(it.price))}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
           <div className="mb-7">
-            <SaleCountdown tone="dark" />
+            <SaleCountdown tone="red" />
           </div>
           <Link
-            href="/diwali"
-            className="inline-flex items-center gap-2 rounded-full font-bold uppercase transition-all duration-300 hover:-translate-y-0.5"
+            href="#products"
+            className="inline-flex items-center gap-2 rounded-full font-bold uppercase transition-all duration-300 hover:-translate-y-0.5 text-white"
             style={{
-              background: "#FED68C",
-              color: "#3d1c08",
+              background: RED,
               fontSize: "0.72rem",
               letterSpacing: "0.18em",
               padding: "15px 30px",
+              boxShadow: "0 8px 30px rgba(225,29,46,0.35)",
             }}
           >
-            Shop the Diwali Sale →
+            Shop the sale →
           </Link>
         </div>
-        <Link href="/diwali" className="order-1 md:order-2 flex justify-center px-6 pt-8 md:p-6" aria-label="Shop the Diwali sale">
-          <div className="w-[min(70vw,360px)]">
-            <GiftBoxVisual className="aspect-square" />
+
+        <Link
+          href={DESERT_CACAO.href}
+          className="order-1 md:order-2 relative flex justify-center items-center px-6 pt-9 md:p-8"
+          aria-label={`${DESERT_CACAO.name}, now ${formatINR(salePrice(DESERT_CACAO.price))}`}
+        >
+          <div className="relative w-[min(52vw,320px)] aspect-square">
+            <Image src={DESERT_CACAO.image} alt="" fill sizes="320px" className="object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.6)]" />
+            <div
+              className="absolute -top-1 -right-1 md:top-2 md:right-0 w-[88px] h-[88px] rounded-full flex flex-col items-center justify-center text-white rotate-[-8deg]"
+              style={{ background: RED, boxShadow: "0 10px 30px rgba(225,29,46,0.45)" }}
+            >
+              <span className="text-[0.55rem] font-bold uppercase tracking-widest opacity-80">Now</span>
+              <span className="text-xl font-black leading-none">{formatINR(salePrice(DESERT_CACAO.price))}</span>
+            </div>
           </div>
         </Link>
       </div>

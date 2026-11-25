@@ -45,7 +45,7 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
           className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5"
           style={
             onSale
-              ? { background: "#FED68C", color: "#3d1c08" }
+              ? { background: "#E11D2E", color: "#ffffff" }
               : {
                   background: tone === "dark" ? "rgba(255,255,255,0.12)" : "rgba(74,222,128,0.12)",
                   border: "1px solid rgba(74,222,128,0.3)",
@@ -53,7 +53,7 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
                 }
           }
         >
-          {onSale ? `🪔 Extra ${SALE.percent}% off` : `${offMrp}% off`}
+          {onSale ? `${SALE.emoji} Flat ₹${SALE.flatOff} off` : `${offMrp}% off`}
         </span>
       </div>
       <div className="flex items-baseline gap-3">

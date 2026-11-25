@@ -13,6 +13,9 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/Seo/JsonLd";
 import { HOME_DESCRIPTION, HOME_TITLE, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, pageSeo } from "@/lib/seo";
 
+// Re-render every 5 minutes so sale prices and banners switch on/off on time.
+export const revalidate = 300;
+
 export const metadata: Metadata = pageSeo({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
 
 export default function Home() {

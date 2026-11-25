@@ -240,8 +240,8 @@ const router = useRouter();
         </span>
       )}
       {onSale ? (
-        <span className="bg-[#FED68C] text-[#3d1c08] text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5">
-          🪔 Extra {SALE.percent}% off
+        <span className="bg-[#E11D2E] text-white text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5">
+          {SALE.emoji} Flat ₹{SALE.flatOff} off
         </span>
       ) : (
         <span className="bg-white/15 border border-white/20 text-green-400 text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5">
