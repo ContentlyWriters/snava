@@ -10,7 +10,7 @@
 // Everything sale-related on the site (prices, badges, the announcement bar,
 // the homepage sale banner) switches on and off by itself at startsAt/endsAt.
 //
-// Black Friday 2026: flat ₹50 off every single jar, ₹60 off each combo box, and
+// Black Friday 2026: flat ₹50 off every single jar, ₹50 off each combo box, and
 // free delivery from ₹400 instead of ₹440. Both match automatic discounts in
 // Shopify Admin with the same dates.
 
@@ -21,7 +21,7 @@ export const SALE = {
   /** Rupees off each single jar. */
   flatOff: 50,
   /** Rupees off each combo box (The Classic Duo, The Chocoholic Box). */
-  comboFlatOff: 60,
+  comboFlatOff: 50,
   /** Free delivery from this order amount while the sale runs (normally ₹440). */
   freeShippingFrom: 400,
   emoji: "🖤",
