@@ -94,7 +94,7 @@ export default function Navbar() {
               href="/#products"
               className="text-[10.5px] md:text-xs font-semibold tracking-wide text-white"
             >
-              {SALE.emoji} BLACK FRIDAY: <span className="font-bold" style={{ color: "#FF3B3B" }}>FLAT ₹{SALE.flatOff} OFF</span> everything · no code needed →
+              {SALE.emoji} BLACK FRIDAY: <span className="font-bold" style={{ color: "#FF3B3B" }}>FLAT ₹{SALE.flatOff} OFF</span> every jar · ₹{SALE.comboFlatOff} off combos →
             </Link>
           ) : (
             <p

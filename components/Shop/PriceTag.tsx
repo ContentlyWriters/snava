@@ -1,5 +1,5 @@
 "use client";
-import { SALE, formatINR, isSaleActive, salePrice } from "@/lib/sale";
+import { SALE, formatINR, isSaleActive, saleOff, salePrice } from "@/lib/sale";
 import type { CatalogItem } from "@/lib/products";
 
 interface PriceTagProps {
@@ -53,7 +53,7 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
                 }
           }
         >
-          {onSale ? `${SALE.emoji} Flat ₹${SALE.flatOff} off` : `${offMrp}% off`}
+          {onSale ? `${SALE.emoji} Flat ₹${saleOff(item.price)} off` : `${offMrp}% off`}
         </span>
       </div>
       <div className="flex items-baseline gap-3">

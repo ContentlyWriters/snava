@@ -12,7 +12,7 @@ import {
   type ShopifyCartLine,
 } from "@/lib/shopify";
 import { appendUTMsToCheckoutUrl, track } from "@/lib/analytics";
-import { SALE, freeShippingThreshold, isSaleActive } from "@/lib/sale";
+import { SALE, freeShippingThreshold, isSaleActive, saleOff } from "@/lib/sale";
 import { BOX_HANDLES, SHIPPING_CHARGE } from "@/lib/products";
 
 interface DisplayLine {
@@ -54,8 +54,8 @@ function toDisplayLines(cart: ShopifyCart): DisplayLine[] {
     // line comes back undiscounted, show the sale price here too — the same
     // price shown on the product pages and charged at checkout.
     if (isSaleActive() && lineTotal >= lineSubtotal - 0.005) {
-      lineTotal = Math.max(0, lineSubtotal - SALE.flatOff * node.quantity);
-      discountLabel = `${SALE.name}: ₹${SALE.flatOff} off each`;
+      lineTotal = Math.max(0, lineSubtotal - saleOff(perUnit, merchandise.product.handle) * node.quantity);
+      discountLabel = SALE.name;
     }
     return {
       lineId: node.id,
@@ -345,7 +345,7 @@ export default function CartPage() {
               <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-medium">
                 <span className="rounded-full bg-[#F3ECE2] px-3 py-1.5 text-[#3d1c08]">COD available</span>
                 <span className="rounded-full bg-[#F3ECE2] px-3 py-1.5 text-[#3d1c08]">
-                  {onSale ? `${SALE.name}: ₹${SALE.flatOff} off applied` : "10% off first order: SNAVA10"}
+                  {onSale ? `${SALE.name} prices applied` : "10% off first order: SNAVA10"}
                 </span>
               </div>
 

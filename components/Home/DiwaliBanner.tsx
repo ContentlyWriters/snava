@@ -32,10 +32,10 @@ export default function DiwaliBanner() {
           >
             Flat <span style={{ color: RED }}>₹{SALE.flatOff} off</span>
             <br />
-            everything.
+            every jar.
           </h2>
           <p className="text-sm md:text-base mb-6" style={{ color: "rgba(255,255,255,0.65)" }}>
-            Every jar, every box. No code needed.
+            Plus ₹{SALE.comboFlatOff} off every combo box. No code needed.
           </p>
 
           <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mb-7 max-w-lg">

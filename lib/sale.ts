@@ -10,16 +10,18 @@
 // Everything sale-related on the site (prices, badges, the announcement bar,
 // the homepage sale banner) switches on and off by itself at startsAt/endsAt.
 //
-// Black Friday 2026: flat ₹50 off every product (each jar and each box), and
+// Black Friday 2026: flat ₹50 off every single jar, ₹40 off each combo box, and
 // free delivery from ₹400 instead of ₹440. Both match automatic discounts in
 // Shopify Admin with the same dates.
 
-import { FREE_SHIPPING_THRESHOLD } from "@/lib/products";
+import { BOX_HANDLES, CACAO_BOX, FREE_SHIPPING_THRESHOLD, GIFT_BOX } from "@/lib/products";
 
 export const SALE = {
   name: "Black Friday Sale",
-  /** Rupees off each item (each jar, each gift box). */
+  /** Rupees off each single jar. */
   flatOff: 50,
+  /** Rupees off each combo box (The Classic Duo, The Chocoholic Box). */
+  comboFlatOff: 40,
   /** Free delivery from this order amount while the sale runs (normally ₹440). */
   freeShippingFrom: 400,
   emoji: "🖤",
@@ -37,9 +39,17 @@ export function isSaleActive(now: Date = new Date()): boolean {
   return now >= SALE.startsAt && now <= SALE.endsAt;
 }
 
+const COMBO_PRICES: number[] = [GIFT_BOX.price, CACAO_BOX.price];
+
+/** Rupees off one item: ₹40 for a combo box, ₹50 for a single jar. */
+export function saleOff(price: number, handle?: string): number {
+  const isCombo = handle ? BOX_HANDLES.includes(handle) : COMBO_PRICES.includes(price);
+  return isCombo ? SALE.comboFlatOff : SALE.flatOff;
+}
+
 /** Price of one item after the sale discount. */
 export function salePrice(price: number): number {
-  return Math.max(0, price - SALE.flatOff);
+  return Math.max(0, price - saleOff(price));
 }
 
 /** The price a customer actually pays right now for a given list price. */
