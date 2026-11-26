@@ -2,6 +2,7 @@
 import Link from "next/link";
 import GiftBoxVisual from "@/components/Shop/GiftBoxVisual";
 import PriceTag from "@/components/Shop/PriceTag";
+import { StockBadge } from "@/components/Shop/StockBadge";
 import { useAddToCart } from "@/components/Shop/useAddToCart";
 import {
   CACAO_BOX,
@@ -74,6 +75,7 @@ export default function Combos() {
               >
                 🚚 Free delivery
               </span>
+              <StockBadge itemKey={box.key} className="absolute top-6 left-6 z-10" />
 
               <Link href={box.href} aria-label={`View ${box.name}`} className="block mx-auto w-full max-w-[360px]">
                 <GiftBoxVisual className="aspect-square" jars={jars} />

@@ -6,6 +6,7 @@ import { addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 import { SALE, effectivePrice, formatINR, isSaleActive } from "@/lib/sale";
 import FreeDeliveryNote from "@/components/Shop/FreeDeliveryNote";
+import { StockBadge } from "@/components/Shop/StockBadge";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
 
 const SMOKED_CACAO_VARIANT_GID = "gid://shopify/ProductVariant/51358603510066";
@@ -274,6 +275,7 @@ export default function ProductPage() {
                 </span>
               </div>
               <FreeDeliveryNote total={totalPrice} />
+              <StockBadge itemKey="cacao" className="mt-3" />
             </div>
 
             {/* Qty + CTA — side by side */}
@@ -403,6 +405,7 @@ export default function ProductPage() {
                 <span className="text-[0.78rem] font-light" style={{ color: "rgba(243,236,226,0.35)", letterSpacing: "0.06em" }}>/ 500g</span>
               </div>
               <FreeDeliveryNote total={totalPrice} />
+              <StockBadge itemKey="cacao" className="mt-3" />
             </div>
 
             <div className="flex items-center gap-4 mb-6">

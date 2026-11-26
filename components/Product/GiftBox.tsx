@@ -7,6 +7,7 @@ import { SALE, effectivePrice, formatINR, isSaleActive } from "@/lib/sale";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
 import { EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO, type CatalogItem } from "@/lib/products";
 import PriceTag from "@/components/Shop/PriceTag";
+import { StockBadge } from "@/components/Shop/StockBadge";
 import GiftBoxVisual from "@/components/Shop/GiftBoxVisual";
 import TrustRow from "@/components/Shop/TrustRow";
 import { useAddToCart } from "@/components/Shop/useAddToCart";
@@ -119,6 +120,7 @@ export default function GiftBox({
 
             <div className="mb-7">
               <PriceTag item={box} qty={qty} tone="dark" />
+              <StockBadge itemKey={box.key} className="mt-3" />
             </div>
 
             <div className="flex items-center gap-4">

@@ -1,4 +1,6 @@
 "use client";
+import { BestsellerBadge, StockBadge } from "@/components/Shop/StockBadge";
+import type { CatalogItem } from "@/lib/products";
 import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -54,7 +56,7 @@ const products = [
   {
     id: "desert",
     slug: "desert-cacao",
-    tag: "New",
+    tag: "★ Bestseller",
     name: "Desert Cacao",
     price: "₹299",
     oldPrice: "₹469",
@@ -185,6 +187,12 @@ const router = useRouter();
               {/* <div className={`absolute top-6 right-6 w-[66px] h-[66px] rounded-full border flex items-center justify-center text-[0.55rem] font-bold tracking-wider uppercase text-center leading-tight ${p.badgeClass}`}>
                 {p.badge.split(" ").join("\n")}
               </div> */}
+
+              {/* Bestseller / low-stock badges (lib/products.ts) */}
+              <div className="absolute top-6 left-6 z-20 flex flex-col items-start gap-2">
+                <BestsellerBadge itemKey={p.id as CatalogItem["key"]} />
+                <StockBadge itemKey={p.id as CatalogItem["key"]} />
+              </div>
 
             {/* PRODUCT IMAGE */}
 <div className="relative z-10 flex justify-center items-center h-[360px] md:h-[420px] mt-2">

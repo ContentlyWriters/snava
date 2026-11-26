@@ -100,3 +100,14 @@ export const BOX_HANDLES = ["snava-gift-box", "chocoholic-box"];
 // Diwali discount applied (gift box at 15% off = ₹441.15).
 export const FREE_SHIPPING_THRESHOLD = 440;
 export const SHIPPING_CHARGE = 79;
+
+// "Only N left" shown on the site. Update these by hand as stock sells
+// (delete a line to hide the badge for that product).
+export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
+  giftbox: 4, // The Classic Duo
+  cacaobox: 6, // The Chocoholic Box
+  cacao: 8, // Smoked Cacao (single jar)
+};
+
+// Products marked "Bestseller" on the site.
+export const BESTSELLERS: CatalogItem["key"][] = ["desert"];

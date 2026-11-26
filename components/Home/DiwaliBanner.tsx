@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SALE, formatINR, isSaleActive, salePrice } from "@/lib/sale";
-import { CACAO_BOX, DESERT_CACAO, EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO } from "@/lib/products";
+import { BESTSELLERS, CACAO_BOX, DESERT_CACAO, EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO, STOCK_LEFT } from "@/lib/products";
 import SaleCountdown from "@/components/Shop/SaleCountdown";
 
 // Homepage sale banner (black + red Black Friday look). The file keeps its old
@@ -45,7 +45,15 @@ export default function DiwaliBanner() {
                   href={it.href}
                   className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2 hover:border-white/30 transition-colors"
                 >
-                  <span className="text-sm text-white/85">{it.name}</span>
+                  <span className="text-sm text-white/85">
+                    {it.name}
+                    {BESTSELLERS.includes(it.key) && (
+                      <span className="ml-2 text-[0.6rem] font-bold uppercase tracking-wider" style={{ color: "#FED68C" }}>★ Bestseller</span>
+                    )}
+                    {STOCK_LEFT[it.key] !== undefined && (STOCK_LEFT[it.key] ?? 0) > 0 && (
+                      <span className="ml-2 text-[0.6rem] font-bold uppercase tracking-wider" style={{ color: "#FF4D5E" }}>{STOCK_LEFT[it.key]} left</span>
+                    )}
+                  </span>
                   <span className="whitespace-nowrap">
                     <span className="text-xs text-white/40 line-through mr-2">{formatINR(it.price)}</span>
                     <span className="font-bold text-white">{formatINR(salePrice(it.price))}</span>
@@ -84,7 +92,7 @@ export default function DiwaliBanner() {
               className="absolute -top-1 -right-1 md:top-2 md:right-0 w-[88px] h-[88px] rounded-full flex flex-col items-center justify-center text-white rotate-[-8deg]"
               style={{ background: RED, boxShadow: "0 10px 30px rgba(225,29,46,0.45)" }}
             >
-              <span className="text-[0.55rem] font-bold uppercase tracking-widest opacity-80">Now</span>
+              <span className="text-[0.5rem] font-bold uppercase tracking-widest opacity-90">★ Bestseller</span>
               <span className="text-xl font-black leading-none">{formatINR(salePrice(DESERT_CACAO.price))}</span>
             </div>
           </div>

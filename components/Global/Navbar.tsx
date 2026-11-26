@@ -17,7 +17,7 @@ const productItems = [
     href: "/products/earth-crunch",
   },
   {
-    name: "Desert Cacao (New)",
+    name: "Desert Cacao (Bestseller)",
     href: "/products/desert-cacao",
   },
   {

@@ -205,7 +205,7 @@ export default function DesertCacao() {
             >
               <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#8FD4F1" }} />
               <span className="text-[0.58rem] font-bold uppercase tracking-[0.18em]" style={{ color: "#8FD4F1" }}>
-                New · Millet Crisp Peanut Butter
+                ★ Bestseller · Millet Crisp Peanut Butter
               </span>
             </div>
 
@@ -353,7 +353,7 @@ export default function DesertCacao() {
             >
               <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: "#8FD4F1" }} />
               <span className="text-[0.6rem] font-bold uppercase tracking-[0.2em]" style={{ color: "#8FD4F1" }}>
-                New · Millet Crisp Peanut Butter
+                ★ Bestseller · Millet Crisp Peanut Butter
               </span>
             </div>
 
