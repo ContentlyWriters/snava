@@ -14,7 +14,7 @@
 // free delivery from ₹400 instead of ₹440. Both match automatic discounts in
 // Shopify Admin with the same dates.
 
-import { BOX_HANDLES, CACAO_BOX, FREE_SHIPPING_THRESHOLD, GIFT_BOX } from "@/lib/products";
+import { BOX_HANDLES, CACAO_BOX, DESERT_CACAO, EARTH_CRUNCH, FREE_SHIPPING_THRESHOLD, GIFT_BOX, SMOKED_CACAO } from "@/lib/products";
 
 export const SALE = {
   name: "Black Friday Sale",
@@ -65,4 +65,17 @@ export function formatINR(amount: number): string {
     minimumFractionDigits: hasPaise ? 2 : 0,
     maximumFractionDigits: 2,
   })}`;
+}
+
+/** Whole-number % off MRP, rounded down so we never overstate it. */
+export function pctOffMrp(mrp: number, pay: number): number {
+  if (!mrp || mrp <= 0) return 0;
+  return Math.floor(((mrp - pay) / mrp) * 100);
+}
+
+/** Biggest % off MRP across the range during the sale ("Up to 46% off MRP"). */
+export function maxSalePctOffMrp(): number {
+  return Math.max(
+    ...[EARTH_CRUNCH, SMOKED_CACAO, DESERT_CACAO, GIFT_BOX, CACAO_BOX].map((it) => pctOffMrp(it.mrp, salePrice(it.price)))
+  );
 }

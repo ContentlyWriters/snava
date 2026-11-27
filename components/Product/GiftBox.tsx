@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
-import { SALE, effectivePrice, formatINR, isSaleActive, saleOff } from "@/lib/sale";
+import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp, salePrice } from "@/lib/sale";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
 import { EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO, type CatalogItem } from "@/lib/products";
 import PriceTag from "@/components/Shop/PriceTag";
@@ -176,7 +176,7 @@ export default function GiftBox({
 
             {onSale && (
               <p className="mt-5 text-[0.72rem] font-semibold uppercase tracking-wider" style={{ color: "#FED68C" }}>
-                {SALE.emoji} {SALE.name}: flat ₹{saleOff(box.price)} off, no code needed · ends {SALE.endsLabel}
+                {SALE.emoji} {SALE.name}: {pctOffMrp(box.mrp, salePrice(box.price))}% off MRP, no code needed · ends {SALE.endsLabel}
               </p>
             )}
 

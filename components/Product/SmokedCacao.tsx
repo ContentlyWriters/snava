@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
-import { SALE, effectivePrice, formatINR, isSaleActive } from "@/lib/sale";
+import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp } from "@/lib/sale";
 import FreeDeliveryNote from "@/components/Shop/FreeDeliveryNote";
 import { StockBadge } from "@/components/Shop/StockBadge";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
@@ -65,7 +65,6 @@ export default function ProductPage() {
   const onSale = isSaleActive();
   const unitPrice = effectivePrice(BASE_PRICE);
   const totalPrice = Math.round(unitPrice * qty * 100) / 100;
-  const totalRegular = BASE_PRICE * qty;
   const totalMrp   = MRP * qty;
   const hero  = useReveal(0);
   const strip = useReveal(100);
@@ -255,15 +254,10 @@ export default function ProductPage() {
                   className="text-[0.58rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5"
                   style={onSale ? { background: "#E11D2E", color: "#ffffff" } : { background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#4ade80" }}
                 >
-                  {onSale ? `${SALE.emoji} Flat ₹${SALE.flatOff} off` : `${DISCOUNT_PCT}% OFF`}
+                  {onSale ? `${SALE.emoji} ${pctOffMrp(totalMrp, totalPrice)}% OFF MRP` : `${DISCOUNT_PCT}% OFF`}
                 </span>
               </div>
               <div className="flex items-baseline gap-3">
-                {onSale && (
-                  <span className="line-through text-lg" style={{ color: "rgba(243,236,226,0.4)" }}>
-                    ₹{totalRegular}
-                  </span>
-                )}
                 <span
                   className="font-[family-name:var(--font-playfair)] font-bold leading-none"
                   style={{ color: "#FED68C", fontSize: "2.6rem" }}
@@ -319,7 +313,7 @@ export default function ProductPage() {
               style={{ color: "#8FD4F1" }}
             >
               {onSale ? (
-                <><span>{SALE.emoji}</span> {SALE.name}: flat ₹{SALE.flatOff} off, no code needed</>
+                <><span>{SALE.emoji}</span> {SALE.name}: biggest sale of the year, price drops automatically</>
               ) : (
                 <><span>🎉</span> New Customer? Use SNAVA10 for 10% Off</>
               )}
@@ -390,15 +384,10 @@ export default function ProductPage() {
                 <span className="text-[0.65rem] font-semibold uppercase tracking-widest" style={{ color: "rgba(243,236,226,0.35)" }}>MRP</span>
                 <span className="line-through text-sm" style={{ color: "rgba(243,236,226,0.35)" }}>₹{totalMrp}</span>
                 <span className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5" style={onSale ? { background: "#E11D2E", color: "#ffffff" } : { background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#4ade80" }}>
-                  {onSale ? `${SALE.emoji} Flat ₹${SALE.flatOff} off` : `${DISCOUNT_PCT}% OFF`}
+                  {onSale ? `${SALE.emoji} ${pctOffMrp(totalMrp, totalPrice)}% OFF MRP` : `${DISCOUNT_PCT}% OFF`}
                 </span>
               </div>
               <div className="flex items-baseline gap-3">
-                {onSale && (
-                  <span className="line-through text-lg" style={{ color: "rgba(243,236,226,0.4)" }}>
-                    ₹{totalRegular}
-                  </span>
-                )}
                 <span className="font-[family-name:var(--font-playfair)] font-bold leading-none" style={{ color: "#FED68C", fontSize: "clamp(2rem, 3.5vw, 2.6rem)" }}>
                   {formatINR(totalPrice)}
                 </span>
@@ -441,7 +430,7 @@ export default function ProductPage() {
               style={{ color: "#8FD4F1" }}
             >
               {onSale ? (
-                <><span>{SALE.emoji}</span> {SALE.name}: flat ₹{SALE.flatOff} off, no code needed</>
+                <><span>{SALE.emoji}</span> {SALE.name}: biggest sale of the year, price drops automatically</>
               ) : (
                 <><span>🎉</span> New Customer? Use SNAVA10 for 10% Off</>
               )}

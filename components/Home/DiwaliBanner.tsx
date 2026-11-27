@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { SALE, formatINR, isSaleActive, salePrice } from "@/lib/sale";
+import { SALE, formatINR, isSaleActive, maxSalePctOffMrp, salePrice } from "@/lib/sale";
 import { BESTSELLERS, CACAO_BOX, DESERT_CACAO, EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO, STOCK_LEFT } from "@/lib/products";
 import SaleCountdown from "@/components/Shop/SaleCountdown";
 
@@ -24,18 +24,18 @@ export default function DiwaliBanner() {
       >
         <div className="px-6 py-9 md:px-12 md:py-12 order-2 md:order-1">
           <p className="text-[0.66rem] font-bold uppercase tracking-[0.25em] mb-3" style={{ color: RED }}>
-            {SALE.emoji} Black Friday · 26–30 Nov
+            {SALE.emoji} Black Friday · Biggest sale of the year · 26–30 Nov
           </p>
           <h2
             className="font-[family-name:var(--font-playfair)] font-black text-white leading-[0.95] mb-3"
             style={{ fontSize: "clamp(2.4rem, 5vw, 4rem)" }}
           >
-            Flat <span style={{ color: RED }}>₹{SALE.flatOff} off</span>
+            Up to <span style={{ color: RED }}>{maxSalePctOffMrp()}% off</span>
             <br />
-            every jar.
+            MRP.
           </h2>
           <p className="text-sm md:text-base mb-6" style={{ color: "rgba(255,255,255,0.65)" }}>
-            Plus ₹{SALE.comboFlatOff} off every combo box. No code needed.
+            The biggest sale of the year. Every jar, every box. No code needed.
           </p>
 
           <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mb-7 max-w-lg">
@@ -55,7 +55,7 @@ export default function DiwaliBanner() {
                     )}
                   </span>
                   <span className="whitespace-nowrap">
-                    <span className="text-xs text-white/40 line-through mr-2">{formatINR(it.price)}</span>
+                    <span className="text-xs text-white/40 line-through mr-2">{formatINR(it.mrp)}</span>
                     <span className="font-bold text-white">{formatINR(salePrice(it.price))}</span>
                   </span>
                 </Link>

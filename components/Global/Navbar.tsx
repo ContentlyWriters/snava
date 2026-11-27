@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShoppingCart } from "lucide-react";
 import { getOrNullCart } from "@/lib/shopify";
-import { SALE, isSaleActive } from "@/lib/sale";
+import { SALE, isSaleActive, maxSalePctOffMrp } from "@/lib/sale";
 
 const productItems = [
   {
@@ -94,7 +94,7 @@ export default function Navbar() {
               href="/#products"
               className="text-[10.5px] md:text-xs font-semibold tracking-wide text-white"
             >
-              {SALE.emoji} BLACK FRIDAY: <span className="font-bold" style={{ color: "#FF3B3B" }}>FLAT ₹{SALE.flatOff} OFF</span> every jar · ₹{SALE.comboFlatOff} off combos →
+              {SALE.emoji} BLACK FRIDAY<span className="hidden md:inline"> · Biggest sale of the year</span>: <span className="font-bold" style={{ color: "#FF3B3B" }}>UP TO {maxSalePctOffMrp()}% OFF MRP</span> →
             </Link>
           ) : (
             <p

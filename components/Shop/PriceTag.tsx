@@ -1,5 +1,5 @@
 "use client";
-import { SALE, formatINR, isSaleActive, saleOff, salePrice } from "@/lib/sale";
+import { SALE, formatINR, isSaleActive, pctOffMrp, salePrice } from "@/lib/sale";
 import type { CatalogItem } from "@/lib/products";
 
 interface PriceTagProps {
@@ -19,7 +19,7 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
   const regular = item.price * qty;
   const pay = onSale ? salePrice(item.price) * qty : regular;
   const mrp = item.mrp * qty;
-  const offMrp = Math.round(((mrp - pay) / mrp) * 100);
+  const offMrp = onSale ? pctOffMrp(mrp, pay) : Math.round(((mrp - pay) / mrp) * 100);
 
   const muted = tone === "dark" ? "rgba(243,236,226,0.4)" : "rgba(111,55,30,0.5)";
   const priceColor = tone === "dark" ? "#FED68C" : "#A2452B";
@@ -36,11 +36,6 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
         <span className="line-through text-sm" style={{ color: muted }}>
           {formatINR(mrp)}
         </span>
-        {onSale && (
-          <span className="line-through text-sm" style={{ color: muted }}>
-            {formatINR(regular)}
-          </span>
-        )}
         <span
           className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5"
           style={
@@ -53,7 +48,7 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
                 }
           }
         >
-          {onSale ? `${SALE.emoji} Flat ₹${saleOff(item.price)} off` : `${offMrp}% off`}
+          {onSale ? `${SALE.emoji} ${pctOffMrp(mrp, pay)}% OFF MRP` : `${offMrp}% off`}
         </span>
       </div>
       <div className="flex items-baseline gap-3">
@@ -72,7 +67,7 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
       </div>
       {onSale && (
         <p className="mt-1.5 text-[0.7rem]" style={{ color: muted }}>
-          {offMrp}% off MRP · discount applied automatically at checkout
+          {SALE.name} price · applied automatically at checkout
         </p>
       )}
     </div>
