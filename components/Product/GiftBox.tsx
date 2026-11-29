@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
 import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp, salePrice } from "@/lib/sale";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
-import { EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO, type CatalogItem } from "@/lib/products";
+import { EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO, type CatalogItem, isSoldOut } from "@/lib/products";
 import PriceTag from "@/components/Shop/PriceTag";
 import { StockBadge } from "@/components/Shop/StockBadge";
 import GiftBoxVisual from "@/components/Shop/GiftBoxVisual";
@@ -152,7 +152,7 @@ export default function GiftBox({
               <button
                 id="mobile-add-to-cart"
                 onClick={() => add(box, qty)}
-                disabled={adding}
+                disabled={adding || isSoldOut(box.key)}
                 className="flex-1 md:flex-none flex items-center justify-center gap-2 rounded-full font-bold uppercase transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60"
                 style={{
                   background: "#FED68C",
@@ -163,8 +163,8 @@ export default function GiftBox({
                   boxShadow: "0 4px 24px rgba(254,214,140,0.28)",
                 }}
               >
-                {adding ? "Adding…" : ctaLabel}
-                {!adding && <span className="text-base leading-none">→</span>}
+                {isSoldOut(box.key) ? "Sold out" : adding ? "Adding…" : ctaLabel}
+                {!adding && !isSoldOut(box.key) && <span className="text-base leading-none">→</span>}
               </button>
             </div>
 
@@ -232,13 +232,13 @@ export default function GiftBox({
           ))}
         </div>
       </section>
-      <StickyAddToCart
+      {!isSoldOut(box.key) && <StickyAddToCart
         targetId="mobile-add-to-cart"
         name={`${qty} × ${box.name}`}
         price={formatINR(effectivePrice(box.price) * qty)}
         adding={adding}
         onAdd={() => add(box, qty)}
-      />
+      />}
     </main>
   );
 }

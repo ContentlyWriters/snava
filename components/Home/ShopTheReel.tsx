@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { REELS, type Reel } from "@/lib/reels";
-import type { CatalogItem } from "@/lib/products";
+import { isSoldOut, type CatalogItem } from "@/lib/products";
 import { effectivePrice, formatINR } from "@/lib/sale";
 import { useAddToCart } from "@/components/Shop/useAddToCart";
 
@@ -98,10 +98,10 @@ function ProductBuy({ p }: { p: CatalogItem }) {
       </div>
       <button
         onClick={buyNow}
-        disabled={addingKey === p.key}
+        disabled={addingKey === p.key || isSoldOut(p.key)}
         className="mt-2.5 w-full rounded-full py-2.5 text-[0.68rem] font-bold uppercase tracking-widest bg-[#FED68C] text-[#3d1c08] hover:bg-[#3d1c08] hover:text-[#FED68C] transition-colors disabled:opacity-60"
       >
-        {addingKey === p.key ? "Adding…" : "Buy Now"}
+        {isSoldOut(p.key) ? "Sold out" : addingKey === p.key ? "Adding…" : "Buy Now"}
       </button>
     </div>
   );

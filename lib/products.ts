@@ -102,12 +102,17 @@ export const FREE_SHIPPING_THRESHOLD = 440;
 export const SHIPPING_CHARGE = 79;
 
 // "Only N left" shown on the site. Update these by hand as stock sells
-// (delete a line to hide the badge for that product).
+// (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
 export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
-  giftbox: 3, // The Classic Duo
-  cacaobox: 4, // The Chocoholic Box
+  giftbox: 0, // The Classic Duo (0 = sold out)
+  cacaobox: 3, // The Chocoholic Box
   cacao: 8, // Smoked Cacao (single jar)
 };
 
 // Products marked "Bestseller" on the site.
 export const BESTSELLERS: CatalogItem["key"][] = ["desert"];
+
+/** True when STOCK_LEFT says this product has 0 left. */
+export function isSoldOut(key: CatalogItem["key"]): boolean {
+  return STOCK_LEFT[key] === 0;
+}

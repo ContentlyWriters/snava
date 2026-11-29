@@ -50,6 +50,9 @@ export default function DiwaliBanner() {
                     {BESTSELLERS.includes(it.key) && (
                       <span className="ml-2 text-[0.6rem] font-bold uppercase tracking-wider" style={{ color: "#FED68C" }}>★ Bestseller</span>
                     )}
+                    {STOCK_LEFT[it.key] === 0 && (
+                      <span className="ml-2 text-[0.6rem] font-bold uppercase tracking-wider text-white/50">Sold out</span>
+                    )}
                     {STOCK_LEFT[it.key] !== undefined && (STOCK_LEFT[it.key] ?? 0) > 0 && (
                       <span className="ml-2 text-[0.6rem] font-bold uppercase tracking-wider" style={{ color: "#FF4D5E" }}>{STOCK_LEFT[it.key]} left</span>
                     )}

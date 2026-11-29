@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 import { effectivePrice } from "@/lib/sale";
-import type { CatalogItem } from "@/lib/products";
+import { isSoldOut, type CatalogItem } from "@/lib/products";
 
 /**
  * Add-to-cart for the gift box page, the Diwali page and the homepage
@@ -17,6 +17,10 @@ export function useAddToCart() {
 
   const add = async (item: CatalogItem, qty = 1) => {
     if (addingKey) return;
+    if (isSoldOut(item.key)) {
+      toast.error(`${item.name} is sold out right now.`);
+      return;
+    }
     setAddingKey(item.key);
     try {
       await addToCart(item.variantId, qty);

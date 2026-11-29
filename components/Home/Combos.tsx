@@ -10,6 +10,7 @@ import {
   EARTH_CRUNCH,
   GIFT_BOX,
   SMOKED_CACAO,
+  isSoldOut,
   type CatalogItem,
 } from "@/lib/products";
 
@@ -107,10 +108,10 @@ export default function Combos() {
                   </Link>
                   <button
                     onClick={() => add(box)}
-                    disabled={adding}
+                    disabled={adding || isSoldOut(box.key)}
                     className={`px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 hover:scale-105 disabled:opacity-60 ${btn}`}
                   >
-                    {adding ? "Adding…" : "Add to Cart"}
+                    {isSoldOut(box.key) ? "Sold out" : adding ? "Adding…" : "Add to Cart"}
                   </button>
                 </div>
               </div>
