@@ -15,7 +15,7 @@ export const WHATSAPP_NUMBER = "918233592208";
 // tracking number goes, copied from a real NimbusPost tracking SMS/email, e.g.
 // "https://.../tracking/{awb}". While it's empty, the NimbusPost button opens
 // WhatsApp with the AWB filled in, so we can send the status by hand.
-export const NIMBUS_TRACKING_URL: string = "";
+export const NIMBUS_TRACKING_URL: string = "https://app.nimbuspost.com/track/efiT3TJLZy/{awb}";
 
 export function nimbusTrackingUrl(awb: string): string | null {
   if (!NIMBUS_TRACKING_URL) return null;
