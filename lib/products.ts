@@ -105,7 +105,7 @@ export const SHIPPING_CHARGE = 79;
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
 export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
   giftbox: 0, // The Classic Duo (0 = sold out)
-  cacaobox: 2, // The Chocoholic Box
+  cacaobox: 0, // The Chocoholic Box (0 = sold out)
   cacao: 8, // Smoked Cacao (single jar)
 };
 
