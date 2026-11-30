@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { addToCart } from "@/lib/shopify";
+import { CartLimitError, addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp } from "@/lib/sale";
 import FreeDeliveryNote from "@/components/Shop/FreeDeliveryNote";
@@ -112,7 +112,7 @@ export default function ProductPage() {
       ));
     } catch (err) {
       console.error("Add to cart failed:", err);
-      toast.error("Something went wrong. Please try again.");
+      toast.error(err instanceof CartLimitError ? err.message : "Something went wrong. Please try again.");
     } finally {
       setAdding(false);
     }
@@ -270,6 +270,7 @@ export default function ProductPage() {
               </div>
               <FreeDeliveryNote total={totalPrice} />
               <StockBadge itemKey="cacao" className="mt-3" />
+              <p className="mt-2 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>Limit 1 jar per order. Want more? Try a combo box.</p>
             </div>
 
             {/* Qty + CTA — side by side */}
@@ -280,7 +281,7 @@ export default function ProductPage() {
               >
                 <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="w-10 h-11 flex items-center justify-center text-lg font-light" style={{ color: "#8FD4F1" }} aria-label="Decrease quantity">−</button>
                 <span className="min-w-[28px] text-center text-sm font-bold" style={{ color: "#F3ECE2" }}>{qty}</span>
-                <button onClick={() => setQty((q) => Math.min(5, q + 1))} className="w-10 h-11 flex items-center justify-center text-lg font-light" style={{ color: "#8FD4F1" }} aria-label="Increase quantity">+</button>
+                <button onClick={() => setQty((q) => Math.min(1, q + 1))} className="w-10 h-11 flex items-center justify-center text-lg font-light" style={{ color: "#8FD4F1" }} aria-label="Increase quantity">+</button>
               </div>
 
               <button
@@ -395,6 +396,7 @@ export default function ProductPage() {
               </div>
               <FreeDeliveryNote total={totalPrice} />
               <StockBadge itemKey="cacao" className="mt-3" />
+              <p className="mt-2 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>Limit 1 jar per order. Want more? Try a combo box.</p>
             </div>
 
             <div className="flex items-center gap-4 mb-6">
@@ -402,7 +404,7 @@ export default function ProductPage() {
               <div className="flex items-center rounded-full overflow-hidden" style={{ background: "rgba(143,212,241,0.08)", border: "1px solid rgba(143,212,241,0.2)" }}>
                 <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="w-9 h-9 flex items-center justify-center text-lg font-light hover:bg-white/5" style={{ color: "#8FD4F1" }} aria-label="Decrease quantity">−</button>
                 <span className="min-w-[28px] text-center text-sm font-bold" style={{ color: "#F3ECE2" }}>{qty}</span>
-                <button onClick={() => setQty((q) => Math.min(5, q + 1))} className="w-9 h-9 flex items-center justify-center text-lg font-light hover:bg-white/5" style={{ color: "#8FD4F1" }} aria-label="Increase quantity">+</button>
+                <button onClick={() => setQty((q) => Math.min(1, q + 1))} className="w-9 h-9 flex items-center justify-center text-lg font-light hover:bg-white/5" style={{ color: "#8FD4F1" }} aria-label="Increase quantity">+</button>
               </div>
             </div>
 

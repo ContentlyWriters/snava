@@ -13,7 +13,7 @@ import {
 } from "@/lib/shopify";
 import { appendUTMsToCheckoutUrl, track } from "@/lib/analytics";
 import { SALE, freeShippingThreshold, isSaleActive, saleOff } from "@/lib/sale";
-import { BOX_HANDLES, SHIPPING_CHARGE } from "@/lib/products";
+import { BOX_HANDLES, SHIPPING_CHARGE, maxPerOrder } from "@/lib/products";
 
 interface DisplayLine {
   lineId: string;
@@ -111,6 +111,11 @@ export default function CartPage() {
   const updateQuantity = async (lineId: string, newQty: number) => {
     if (!cart) return;
     if (newQty < 1 || newQty > 5) return;
+    const line = lines.find((l) => l.lineId === lineId);
+    if (line && newQty > maxPerOrder(line.variantId)) {
+      setError(`${line.name}: limit ${maxPerOrder(line.variantId)} per order.`);
+      return;
+    }
     setUpdatingId(lineId);
     setError(null);
     try {
@@ -276,7 +281,7 @@ export default function CartPage() {
                           <button
                             onClick={() => updateQuantity(item.lineId, item.quantity + 1)}
                             className="w-9 h-9 text-lg text-[#6F371E] disabled:opacity-30"
-                            disabled={item.quantity >= 5}
+                            disabled={item.quantity >= maxPerOrder(item.variantId)}
                             aria-label="Increase quantity"
                           >
                             +

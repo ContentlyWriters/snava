@@ -1,6 +1,7 @@
 // lib/shopify.ts
 // Shopify Storefront API helpers for Snava
 
+import { maxPerOrder } from "@/lib/products";
 const SHOPIFY_STORE_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN!;
 const SHOPIFY_STOREFRONT_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN!;
 const API_URL = `https://${SHOPIFY_STORE_DOMAIN}/api/2024-04/graphql.json`;
@@ -282,6 +283,14 @@ export async function getOrNullCart(): Promise<ShopifyCart | null> {
   }
 }
 
+/** Thrown when a product's per-order limit is already reached. */
+export class CartLimitError extends Error {
+  constructor(limit: number) {
+    super(`Limit ${limit} per order for this jar. Try a combo box for more!`);
+    this.name = "CartLimitError";
+  }
+}
+
 /**
  * Add items to the cart, creating one if it doesn't exist yet.
  * Persists the cart ID to localStorage.
@@ -290,6 +299,18 @@ export async function addToCart(
   merchandiseId: string,
   quantity: number
 ): Promise<ShopifyCart> {
+  // Per-order limits (lib/products.ts MAX_PER_ORDER), e.g. 1 Smoked Cacao jar.
+  const limit = maxPerOrder(merchandiseId);
+  if (limit < 5) {
+    const existing = await getOrNullCart();
+    const inCart =
+      existing?.lines.edges
+        .filter(({ node }) => node.merchandise.id === merchandiseId)
+        .reduce((n, { node }) => n + node.quantity, 0) ?? 0;
+    const allowed = limit - inCart;
+    if (allowed <= 0) throw new CartLimitError(limit);
+    quantity = Math.min(quantity, allowed);
+  }
   const lines = [{ merchandiseId, quantity }];
   const cartId = getStoredCartId();
 

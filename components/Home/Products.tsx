@@ -5,7 +5,7 @@ import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { addToCart as addToShopifyCart } from "@/lib/shopify";
+import { CartLimitError, addToCart as addToShopifyCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 import { useRouter } from "next/navigation";
 import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp } from "@/lib/sale";
@@ -139,7 +139,7 @@ const addToCart = async (product: any) => {
     );
   } catch (error) {
     console.error("Add to cart failed:", error);
-    toast.error("Failed to add item");
+    toast.error(error instanceof CartLimitError ? error.message : "Failed to add item");
   }
 };
 export default function Products() {

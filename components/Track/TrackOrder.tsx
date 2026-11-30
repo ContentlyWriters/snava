@@ -6,6 +6,7 @@ import {
   WHATSAPP_NUMBER,
   awbTrackingUrl,
   looksLikeOrderNumber,
+  nimbusTrackingUrl,
 } from "@/lib/tracking";
 
 const STEPS = [
@@ -17,6 +18,7 @@ const STEPS = [
 export default function TrackOrder() {
   const [value, setValue] = useState("");
   const [orderNo, setOrderNo] = useState<string | null>(null);
+  const [awb, setAwb] = useState<string | null>(null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,11 +26,16 @@ export default function TrackOrder() {
     if (!v) return;
     if (looksLikeOrderNumber(v)) {
       setOrderNo(v.startsWith("#") ? v : `#${v}`);
+      setAwb(null);
       return;
     }
     setOrderNo(null);
-    window.open(awbTrackingUrl(v), "_blank", "noopener,noreferrer");
+    setAwb(v);
   };
+
+  // We ship with Shiprocket or NimbusPost, so the customer picks which one.
+  const nimbusUrl = awb ? nimbusTrackingUrl(awb) : null;
+  const awbWaText = encodeURIComponent(`Hi Snava, can you share the status of my shipment? AWB: ${awb ?? ""}`);
 
   const waText = encodeURIComponent(
     `Hi Snava, can you share the tracking for my order ${orderNo ?? ""}?`.trim()
@@ -72,8 +79,41 @@ export default function TrackOrder() {
           </form>
 
           <p className="mt-3 text-xs text-[#F3ECE2]/55">
-            Opens live tracking on Shiprocket, our official shipping partner, in a new tab.
+            We ship with Shiprocket or NimbusPost. Live tracking opens in a new tab.
           </p>
+
+          {awb && (
+            <div className="mt-6 max-w-xl mx-auto rounded-2xl px-5 py-5 text-left bg-white/10 border border-white/15">
+              <p className="text-[#F3ECE2] text-sm mb-4">
+                Which company shipped <b>{awb}</b>? It&apos;s written in the shipping SMS, email or WhatsApp you got.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={awbTrackingUrl(awb)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 text-center rounded-full px-5 py-3 text-xs font-bold uppercase tracking-widest bg-[#FED68C] text-[#3d1c08]"
+                >
+                  Shiprocket →
+                </a>
+                <a
+                  href={nimbusUrl ?? `https://wa.me/${WHATSAPP_NUMBER}?text=${awbWaText}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 text-center rounded-full px-5 py-3 text-xs font-bold uppercase tracking-widest bg-[#8FD4F1] text-[#3d1c08]"
+                >
+                  NimbusPost →
+                </a>
+              </div>
+              <p className="mt-3 text-xs text-[#F3ECE2]/55">
+                Not sure?{" "}
+                <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${awbWaText}`} target="_blank" rel="noopener noreferrer" className="underline text-[#FED68C]">
+                  WhatsApp us
+                </a>{" "}
+                and we&apos;ll send you the status.
+              </p>
+            </div>
+          )}
 
           {orderNo && (
             <div className="mt-6 max-w-xl mx-auto rounded-2xl px-5 py-4 text-left bg-white/10 border border-white/15">

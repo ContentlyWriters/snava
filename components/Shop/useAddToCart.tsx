@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { addToCart } from "@/lib/shopify";
+import { CartLimitError, addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 import { effectivePrice } from "@/lib/sale";
 import { isSoldOut, type CatalogItem } from "@/lib/products";
@@ -63,7 +63,7 @@ export function useAddToCart() {
       );
     } catch (err) {
       console.error("Add to cart failed:", err);
-      toast.error("Something went wrong. Please try again.");
+      toast.error(err instanceof CartLimitError ? err.message : "Something went wrong. Please try again.");
     } finally {
       setAddingKey(null);
     }
