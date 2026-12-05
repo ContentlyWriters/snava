@@ -104,9 +104,9 @@ export const SHIPPING_CHARGE = 79;
 // "Only N left" shown on the site. Update these by hand as stock sells
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
 export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
-  giftbox: 0, // The Classic Duo (0 = sold out)
-  cacaobox: 0, // The Chocoholic Box (0 = sold out)
-  cacao: 8, // Smoked Cacao (single jar)
+  giftbox: 3, // The Classic Duo
+  cacaobox: 5, // The Chocoholic Box
+  cacao: 0, // Smoked Cacao single jar (0 = sold out; jars left are inside the boxes)
 };
 
 // Products marked "Bestseller" on the site.
@@ -127,4 +127,10 @@ export const MAX_PER_ORDER: Record<string, number> = {
 /** How many of this variant one order may contain (5 unless limited above). */
 export function maxPerOrder(variantId: string): number {
   return MAX_PER_ORDER[variantId] ?? 5;
+}
+
+/** True when the catalogue product with this Shopify variant ID is sold out. */
+export function isVariantSoldOut(variantId: string): boolean {
+  const item = [EARTH_CRUNCH, SMOKED_CACAO, DESERT_CACAO, GIFT_BOX, CACAO_BOX].find((i) => i.variantId === variantId);
+  return item ? isSoldOut(item.key) : false;
 }

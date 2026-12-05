@@ -1,7 +1,7 @@
 // lib/shopify.ts
 // Shopify Storefront API helpers for Snava
 
-import { maxPerOrder } from "@/lib/products";
+import { isVariantSoldOut, maxPerOrder } from "@/lib/products";
 const SHOPIFY_STORE_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN!;
 const SHOPIFY_STOREFRONT_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN!;
 const API_URL = `https://${SHOPIFY_STORE_DOMAIN}/api/2024-04/graphql.json`;
@@ -285,8 +285,8 @@ export async function getOrNullCart(): Promise<ShopifyCart | null> {
 
 /** Thrown when a product's per-order limit is already reached. */
 export class CartLimitError extends Error {
-  constructor(limit: number) {
-    super(`Limit ${limit} per order for this jar. Try a combo box for more!`);
+  constructor(limit: number | string) {
+    super(typeof limit === "string" ? limit : `Limit ${limit} per order for this jar. Try a combo box for more!`);
     this.name = "CartLimitError";
   }
 }
@@ -299,6 +299,10 @@ export async function addToCart(
   merchandiseId: string,
   quantity: number
 ): Promise<ShopifyCart> {
+  // Sold out on the site (lib/products.ts STOCK_LEFT = 0): never add it.
+  if (isVariantSoldOut(merchandiseId)) {
+    throw new CartLimitError("Sorry, this jar is sold out right now. Try a combo box!");
+  }
   // Per-order limits (lib/products.ts MAX_PER_ORDER), e.g. 1 Smoked Cacao jar.
   const limit = maxPerOrder(merchandiseId);
   if (limit < 5) {

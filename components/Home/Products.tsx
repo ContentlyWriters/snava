@@ -1,6 +1,6 @@
 "use client";
 import { BestsellerBadge, StockBadge } from "@/components/Shop/StockBadge";
-import type { CatalogItem } from "@/lib/products";
+import { isSoldOut, type CatalogItem } from "@/lib/products";
 import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -266,9 +266,10 @@ const router = useRouter();
     e.stopPropagation();
     addToCart(p);
   }}
-  className={`px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 hover:scale-105 ${p.btnClass}`}
+  disabled={isSoldOut(p.id as CatalogItem["key"])}
+  className={`px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 hover:scale-105 disabled:opacity-60 disabled:hover:scale-100 ${p.btnClass}`}
 >
-  Add to Cart
+  {isSoldOut(p.id as CatalogItem["key"]) ? "Sold out" : "Add to Cart"}
 </button>
 </div>
             </div>

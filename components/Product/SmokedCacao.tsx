@@ -7,6 +7,7 @@ import { track } from "@/lib/analytics";
 import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp } from "@/lib/sale";
 import FreeDeliveryNote from "@/components/Shop/FreeDeliveryNote";
 import { StockBadge } from "@/components/Shop/StockBadge";
+import { isSoldOut } from "@/lib/products";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
 
 const SMOKED_CACAO_VARIANT_GID = "gid://shopify/ProductVariant/51358603510066";
@@ -270,7 +271,7 @@ export default function ProductPage() {
               </div>
               <FreeDeliveryNote total={totalPrice} />
               <StockBadge itemKey="cacao" className="mt-3" />
-              <p className="mt-2 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>Limit 1 jar per order. Want more? Try a combo box.</p>
+              <p className="mt-2 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>{isSoldOut("cacao") ? "Single jars are sold out. Get Smoked Cacao in a combo box." : "Limit 1 jar per order. Want more? Try a combo box."}</p>
             </div>
 
             {/* Qty + CTA — side by side */}
@@ -287,7 +288,7 @@ export default function ProductPage() {
               <button
                 id="mobile-add-to-cart"
                 onClick={handleAddToCart}
-                disabled={adding}
+                disabled={adding || isSoldOut("cacao")}
                 className="flex-1 flex items-center justify-center gap-2 rounded-full font-bold uppercase transition-all duration-300 disabled:opacity-60"
                 style={{
                   background: "#FED68C",
@@ -298,8 +299,8 @@ export default function ProductPage() {
                   boxShadow: "0 4px 24px rgba(254,214,140,0.28)",
                 }}
               >
-                {adding ? "Adding…" : "Add to Cart"}
-                {!adding && <span className="text-base leading-none">→</span>}
+                {isSoldOut("cacao") ? "Sold out" : adding ? "Adding…" : "Add to Cart"}
+                {!adding && !isSoldOut("cacao") && <span className="text-base leading-none">→</span>}
               </button>
             </div>
 
@@ -396,7 +397,7 @@ export default function ProductPage() {
               </div>
               <FreeDeliveryNote total={totalPrice} />
               <StockBadge itemKey="cacao" className="mt-3" />
-              <p className="mt-2 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>Limit 1 jar per order. Want more? Try a combo box.</p>
+              <p className="mt-2 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>{isSoldOut("cacao") ? "Single jars are sold out. Get Smoked Cacao in a combo box." : "Limit 1 jar per order. Want more? Try a combo box."}</p>
             </div>
 
             <div className="flex items-center gap-4 mb-6">
@@ -410,14 +411,14 @@ export default function ProductPage() {
 
             <button
               onClick={handleAddToCart}
-              disabled={adding}
+              disabled={adding || isSoldOut("cacao")}
               className="inline-flex items-center gap-3 rounded-full font-bold uppercase transition-all duration-300 hover:-translate-y-0.5 w-fit disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
               style={{ background: "#FED68C", color: "#3d1c08", fontSize: "0.72rem", letterSpacing: "0.18em", padding: "16px 32px", boxShadow: "0 4px 24px rgba(254,214,140,0.28)" }}
               onMouseEnter={(e) => { if (!adding) (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 8px 36px rgba(254,214,140,0.45)"; }}
               onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.boxShadow = "0 4px 24px rgba(254,214,140,0.28)")}
             >
-              {adding ? "Adding…" : "Add to Cart"}
-              {!adding && <span className="text-base leading-none">→</span>}
+              {isSoldOut("cacao") ? "Sold out" : adding ? "Adding…" : "Add to Cart"}
+              {!adding && !isSoldOut("cacao") && <span className="text-base leading-none">→</span>}
             </button>
 
             <p
@@ -628,13 +629,13 @@ export default function ProductPage() {
           </div>
         </div>
       </section>
-      <StickyAddToCart
+      {!isSoldOut("cacao") && <StickyAddToCart
         targetId="mobile-add-to-cart"
         name={`${qty} × Smoked Cacao`}
         price={formatINR(totalPrice)}
         adding={adding}
         onAdd={handleAddToCart}
-      />
+      />}
     </main>
   );
 }
