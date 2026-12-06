@@ -70,7 +70,7 @@ export const GIFT_BOX: CatalogItem = {
   name: "The Classic Duo",
   variantId: "gid://shopify/ProductVariant/68032616399154",
   href: "/products/snava-gift-box",
-  price: 519,
+  price: 529,
   mrp: 848,
   size: "2 × 500g",
   image: "/EARTH-CRUNCH.png",
@@ -84,7 +84,7 @@ export const CACAO_BOX: CatalogItem = {
   name: "The Chocoholic Box",
   variantId: "gid://shopify/ProductVariant/68114484724018",
   href: "/products/chocoholic-box",
-  price: 549,
+  price: 559,
   mrp: 918,
   size: "2 × 500g",
   image: "/DESERT-CACAO.png",
@@ -104,8 +104,8 @@ export const SHIPPING_CHARGE = 79;
 // "Only N left" shown on the site. Update these by hand as stock sells
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
 export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
-  giftbox: 3, // The Classic Duo
-  cacaobox: 5, // The Chocoholic Box
+  giftbox: 2, // The Classic Duo
+  cacaobox: 3, // The Chocoholic Box
   cacao: 0, // Smoked Cacao single jar (0 = sold out; jars left are inside the boxes)
 };
 
