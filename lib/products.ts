@@ -103,11 +103,10 @@ export const SHIPPING_CHARGE = 79;
 
 // "Only N left" shown on the site. Update these by hand as stock sells
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
-export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
-  giftbox: 0, // The Classic Duo (0 = sold out)
-  cacaobox: 0, // The Chocoholic Box (0 = sold out)
-  cacao: 0, // Smoked Cacao single jar (0 = sold out)
-};
+export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {};
+
+// Products that show a "Few left" badge (no number). Remove a key to hide it.
+export const FEW_LEFT: CatalogItem["key"][] = ["giftbox", "cacaobox", "cacao"];
 
 // Products marked "Bestseller" on the site.
 export const BESTSELLERS: CatalogItem["key"][] = ["desert"];
