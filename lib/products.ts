@@ -133,11 +133,8 @@ export function isSoldOut(key: CatalogItem["key"]): boolean {
 }
 
 // Most of any one product a customer can buy in a single order.
-// Smoked Cacao single jars are limited to 1 per order for now (most of the
-// stock is packed into the combo boxes). Delete the line to remove the limit.
-export const MAX_PER_ORDER: Record<string, number> = {
-  [SMOKED_CACAO.variantId]: 1,
-};
+// Add a line like [SMOKED_CACAO.variantId]: 1 to limit a product per order.
+export const MAX_PER_ORDER: Record<string, number> = {};
 
 /** How many of this variant one order may contain (5 unless limited above). */
 export function maxPerOrder(variantId: string): number {

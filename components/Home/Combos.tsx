@@ -16,7 +16,6 @@ import {
   type CatalogItem,
 } from "@/lib/products";
 import { SD, isSpoonsdayLive } from "@/lib/spoonsday";
-import { SpoonsdayStickerTag } from "@/components/Spoonsday/SpoonsdayLine";
 
 // Homepage "Combos" section: the two 2-jar boxes, sitting under the single
 // jars in "The Lineup". Prices come from lib/products.ts, so they always
@@ -121,7 +120,6 @@ export default function Combos() {
                     LIMITED · 14–20 Dec only
                   </span>
                 )}
-                <SpoonsdayStickerTag />
               </div>
               <h3
                 className="font-[family-name:var(--font-playfair)] font-black text-[#F3ECE2] leading-none mt-2 mb-2"

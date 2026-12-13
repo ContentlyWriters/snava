@@ -5,8 +5,6 @@ import toast from "react-hot-toast";
 import { addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp } from "@/lib/sale";
-import FreeDeliveryNote from "@/components/Shop/FreeDeliveryNote";
-import { SpoonsdayProductLine } from "@/components/Spoonsday/SpoonsdayLine";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
 import { SHIPS_AFTER_DIWALI } from "@/lib/products";
 
@@ -274,8 +272,6 @@ export default function DesertCacao() {
                   / 500g
                 </span>
               </div>
-              <FreeDeliveryNote total={totalPrice} />
-              <SpoonsdayProductLine />
             </div>
 
             {/* Qty + CTA — side by side */}
@@ -407,8 +403,6 @@ export default function DesertCacao() {
                 </span>
                 <span className="text-[0.78rem] font-light" style={{ color: "rgba(243,236,226,0.35)", letterSpacing: "0.06em" }}>/ 500g</span>
               </div>
-              <FreeDeliveryNote total={totalPrice} />
-              <SpoonsdayProductLine />
             </div>
 
             <div className="flex items-center gap-4 mb-6">
