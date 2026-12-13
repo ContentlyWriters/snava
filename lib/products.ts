@@ -122,7 +122,7 @@ export const SHIPPING_CHARGE = 79;
 export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {};
 
 // Products that show a "Few left" badge (no number). Remove a key to hide it.
-export const FEW_LEFT: CatalogItem["key"][] = ["giftbox", "cacaobox", "cacao"];
+export const FEW_LEFT: CatalogItem["key"][] = ["giftbox", "cacao"];
 
 // Products marked "Bestseller" on the site.
 export const BESTSELLERS: CatalogItem["key"][] = ["desert", "cacaobox"];
