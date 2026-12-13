@@ -6,6 +6,7 @@ import { CartLimitError, addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
 import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp } from "@/lib/sale";
 import FreeDeliveryNote from "@/components/Shop/FreeDeliveryNote";
+import { SpoonsdayProductLine } from "@/components/Spoonsday/SpoonsdayLine";
 import { StockBadge } from "@/components/Shop/StockBadge";
 import { isSoldOut } from "@/lib/products";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
@@ -270,6 +271,7 @@ export default function ProductPage() {
                 </span>
               </div>
               <FreeDeliveryNote total={totalPrice} />
+              <SpoonsdayProductLine />
               <StockBadge itemKey="cacao" className="mt-3" />
               <p className="mt-2 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>{isSoldOut("cacao") ? "Single jars are sold out. Get Smoked Cacao in a combo box." : "Limit 1 jar per order. Want more? Try a combo box."}</p>
             </div>
@@ -396,6 +398,7 @@ export default function ProductPage() {
                 <span className="text-[0.78rem] font-light" style={{ color: "rgba(243,236,226,0.35)", letterSpacing: "0.06em" }}>/ 500g</span>
               </div>
               <FreeDeliveryNote total={totalPrice} />
+              <SpoonsdayProductLine />
               <StockBadge itemKey="cacao" className="mt-3" />
               <p className="mt-2 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>{isSoldOut("cacao") ? "Single jars are sold out. Get Smoked Cacao in a combo box." : "Limit 1 jar per order. Want more? Try a combo box."}</p>
             </div>

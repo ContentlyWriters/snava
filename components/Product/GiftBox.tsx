@@ -24,6 +24,7 @@ export default function GiftBox({
   insideHeading = "One for crunch. One for chocolate.",
   ctaLabel = "Add Classic Duo to Cart",
   shipsAfterDiwali = false,
+  label,
 }: {
   box?: CatalogItem;
   inside?: [CatalogItem, CatalogItem];
@@ -32,6 +33,8 @@ export default function GiftBox({
   insideHeading?: string;
   ctaLabel?: string;
   shipsAfterDiwali?: boolean;
+  /** Optional extra pill under the price (e.g. Squad Duo's "LIMITED · 14–20 Dec only"). */
+  label?: string;
 } = {}) {
   const [qty, setQty] = useState(1);
   const { add, addingKey } = useAddToCart();
@@ -121,6 +124,14 @@ export default function GiftBox({
             <div className="mb-7">
               <PriceTag item={box} qty={qty} tone="dark" />
               <StockBadge itemKey={box.key} className="mt-3" />
+              {label && (
+                <span
+                  className="mt-3 ml-2 inline-flex items-center rounded-full px-3 py-1 text-[0.66rem] font-bold uppercase tracking-[0.12em]"
+                  style={{ background: "#28DC6E", color: "#080E0A" }}
+                >
+                  {label}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-4">

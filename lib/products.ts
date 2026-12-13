@@ -5,7 +5,7 @@
 // Admin if you ever change a price.
 
 export interface CatalogItem {
-  key: "earth" | "cacao" | "desert" | "giftbox" | "cacaobox";
+  key: "earth" | "cacao" | "desert" | "giftbox" | "cacaobox" | "squadduo";
   name: string;
   variantId: string;
   href: string;
@@ -92,8 +92,24 @@ export const CACAO_BOX: CatalogItem = {
   facts: ["Smoked Cacao + Desert Cacao", "2 × 500g jars", "Free shipping"],
 };
 
+// Spoonsday limited box (14–20 Dec 2026): 1 × Desert Cacao + 1 × Earth Crunch.
+// Shopify bundle, so stock comes from the two jars. Shown on the site only
+// while Spoonsday is live (lib/spoonsday.ts) and only once variantId is set.
+export const SQUAD_DUO: CatalogItem = {
+  key: "squadduo",
+  name: "Squad Duo (Limited)",
+  variantId: "gid://shopify/ProductVariant/68967089602866",
+  href: "/products/squad-duo",
+  price: 529, // ₹39 less than the two jars (269 + 299), same as the other combos
+  mrp: 868,
+  size: "2 × 500g",
+  image: "/squad-duo.png",
+  tagline: "Desert Cacao + Earth Crunch. Your Spoonsday squad.",
+  facts: ["Desert Cacao + Earth Crunch", "2 × 500g jars", "Free shipping"],
+};
+
 // Shopify handles of the 2-jar boxes (the cart shows "2 × 500g" for these).
-export const BOX_HANDLES = ["snava-gift-box", "chocoholic-box"];
+export const BOX_HANDLES = ["snava-gift-box", "chocoholic-box", "squad-duo-limited", "squad-duo"];
 
 // Shopify's real shipping rule (Settings → Shipping): orders of ₹440 or more
 // ship free, otherwise ₹79. Any two jars or a box clear this, even with the

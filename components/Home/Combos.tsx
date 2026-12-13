@@ -10,9 +10,12 @@ import {
   EARTH_CRUNCH,
   GIFT_BOX,
   SMOKED_CACAO,
+  SQUAD_DUO,
   isSoldOut,
   type CatalogItem,
 } from "@/lib/products";
+import { SD, isSpoonsdayLive } from "@/lib/spoonsday";
+import { SpoonsdayStickerTag } from "@/components/Spoonsday/SpoonsdayLine";
 
 // Homepage "Combos" section: the two 2-jar boxes, sitting under the single
 // jars in "The Lineup". Prices come from lib/products.ts, so they always
@@ -40,8 +43,21 @@ const COMBOS: {
   },
 ];
 
+// Spoonsday (14–20 Dec): Squad Duo first, then Chocoholic Box, then Classic Duo.
+const SQUAD_COMBO: (typeof COMBOS)[number] = {
+  box: SQUAD_DUO,
+  jars: [DESERT_CACAO, EARTH_CRUNCH],
+  bg: `linear-gradient(160deg, ${SD.bgFrom} 0%, ${SD.bgTo} 100%)`,
+  accent: SD.green,
+  btn: "bg-[#28DC6E] text-[#080E0A] hover:bg-[#78FFAA]",
+};
+
 export default function Combos() {
   const { add, addingKey } = useAddToCart();
+  const spoonsday = isSpoonsdayLive();
+  const combos = spoonsday
+    ? [...(SQUAD_DUO.variantId ? [SQUAD_COMBO] : []), COMBOS[1], COMBOS[0]]
+    : COMBOS;
 
   return (
     <section id="combos" className="pb-16 px-5 md:px-12 max-w-7xl mx-auto">
@@ -59,8 +75,8 @@ export default function Combos() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {COMBOS.map(({ box, jars, bg, accent, btn }) => {
+      <div className={`grid grid-cols-1 md:grid-cols-2 ${combos.length === 3 ? "lg:grid-cols-3" : ""} gap-5`}>
+        {combos.map(({ box, jars, bg, accent, btn }) => {
           const separately = jars[0].price + jars[1].price;
           const saving = separately - box.price;
           const adding = addingKey === box.key;
@@ -77,11 +93,30 @@ export default function Combos() {
                 🚚 Free delivery
               </span>
               <StockBadge itemKey={box.key} className="absolute top-6 left-6 z-10" />
+              {box.key === "squadduo" && (
+                <span
+                  className="absolute top-6 left-6 z-10 rounded-full px-3 py-1 text-[0.62rem] font-black uppercase tracking-[0.14em]"
+                  style={{ background: SD.glow, color: SD.ink, boxShadow: "0 0 18px rgba(120,255,170,0.6)" }}
+                >
+                  NEW
+                </span>
+              )}
 
               <Link href={box.href} aria-label={`View ${box.name}`} className="block mx-auto w-full max-w-[360px]">
                 <GiftBoxVisual className="aspect-square" jars={jars} />
               </Link>
 
+              <div className="flex flex-wrap gap-2 mt-2">
+                {box.key === "squadduo" && (
+                  <span
+                    className="inline-flex items-center rounded-full px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em]"
+                    style={{ border: `1px solid ${SD.glow}`, color: SD.glow }}
+                  >
+                    LIMITED · 14–20 Dec only
+                  </span>
+                )}
+                <SpoonsdayStickerTag />
+              </div>
               <h3
                 className="font-[family-name:var(--font-playfair)] font-black text-[#F3ECE2] leading-none mt-2 mb-2"
                 style={{ fontSize: "clamp(1.9rem,3.2vw,2.6rem)" }}
