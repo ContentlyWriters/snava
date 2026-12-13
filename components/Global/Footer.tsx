@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SPOONSDAY, isSpoonsdayLive } from "@/lib/spoonsday";
 import Image from "next/image";
 
 export default function Footer() {
@@ -138,6 +139,18 @@ export default function Footer() {
                   Terms & Conditions
                 </Link>
               </li>
+
+              {/* Spoonsday (14–20 Dec only) */}
+              {isSpoonsdayLive() && (
+                <li>
+                  <Link
+                    href={SPOONSDAY.termsPath}
+                    className="text-[#78FFAA]/80 hover:text-[#78FFAA] transition-colors text-sm"
+                  >
+                    Spoonsday T&C
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
         </div>

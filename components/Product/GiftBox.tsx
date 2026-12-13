@@ -8,6 +8,7 @@ import StickyAddToCart from "@/components/Shop/StickyAddToCart";
 import { EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO, type CatalogItem, isSoldOut } from "@/lib/products";
 import PriceTag from "@/components/Shop/PriceTag";
 import { StockBadge } from "@/components/Shop/StockBadge";
+import { SpoonsdayBoxLine } from "@/components/Spoonsday/SpoonsdayLine";
 import GiftBoxVisual from "@/components/Shop/GiftBoxVisual";
 import TrustRow from "@/components/Shop/TrustRow";
 import { useAddToCart } from "@/components/Shop/useAddToCart";
@@ -132,6 +133,7 @@ export default function GiftBox({
                   {label}
                 </span>
               )}
+              <SpoonsdayBoxLine />
             </div>
 
             <div className="flex items-center gap-4">

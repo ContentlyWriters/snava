@@ -39,3 +39,15 @@ export function SpoonsdayStickerTag({ className = "" }: { className?: string }) 
     </span>
   );
 }
+
+/** Small line under the price on the combo box pages (Spoonsday only). */
+export function SpoonsdayBoxLine() {
+  if (!isSpoonsdayLive()) return null;
+  return (
+    <p className="mt-3 text-[0.72rem]" style={{ color: "rgba(243,236,226,0.6)" }}>
+      <Link href={SPOONSDAY.termsPath} className="underline underline-offset-2 hover:opacity-80">
+        *Spoonsday offers, T&amp;C apply
+      </Link>
+    </p>
+  );
+}
