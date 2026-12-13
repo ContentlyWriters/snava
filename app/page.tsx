@@ -24,8 +24,8 @@ export default function Home() {
     <>
       <JsonLd data={[ORGANIZATION_SCHEMA, WEBSITE_SCHEMA]} />
       <Navbar />
-      <SpoonsdayBanner />
       <Hero />
+      <SpoonsdayBanner />
       <Marquee />
       <DiwaliBanner />
       <Products />

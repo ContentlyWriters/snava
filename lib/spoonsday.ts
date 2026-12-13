@@ -11,6 +11,8 @@ export const SPOONSDAY = {
   startsAt: new Date("2026-12-13T18:30:00Z"), // 14 Dec 2026, 12:00 AM IST
   endsAt: new Date("2026-12-20T18:29:59Z"), // 20 Dec 2026, 11:59 PM IST
   termsPath: "/spoonsday-terms",
+  /** Shopify code: 10% off everything, 14–20 Dec, once per customer. */
+  code: "SPOON10",
 } as const;
 
 // Spoonsday colours (only used on the Spoonsday parts of the site).

@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import GiftBoxVisual from "@/components/Shop/GiftBoxVisual";
 import PriceTag from "@/components/Shop/PriceTag";
-import { StockBadge } from "@/components/Shop/StockBadge";
+import { BestsellerBadge, StockBadge } from "@/components/Shop/StockBadge";
 import { useAddToCart } from "@/components/Shop/useAddToCart";
 import {
   CACAO_BOX,
@@ -43,7 +44,7 @@ const COMBOS: {
   },
 ];
 
-// Spoonsday (14–20 Dec): Squad Duo first, then Chocoholic Box, then Classic Duo.
+// Spoonsday (14–20 Dec): Chocoholic Box, Squad Duo in the middle, then Classic Duo.
 const SQUAD_COMBO: (typeof COMBOS)[number] = {
   box: SQUAD_DUO,
   jars: [DESERT_CACAO, EARTH_CRUNCH],
@@ -54,9 +55,10 @@ const SQUAD_COMBO: (typeof COMBOS)[number] = {
 
 export default function Combos() {
   const { add, addingKey } = useAddToCart();
+  const router = useRouter();
   const spoonsday = isSpoonsdayLive();
   const combos = spoonsday
-    ? [...(SQUAD_DUO.variantId ? [SQUAD_COMBO] : []), COMBOS[1], COMBOS[0]]
+    ? [COMBOS[1], ...(SQUAD_DUO.variantId ? [SQUAD_COMBO] : []), COMBOS[0]]
     : COMBOS;
 
   return (
@@ -83,7 +85,8 @@ export default function Combos() {
           return (
             <div
               key={box.key}
-              className="relative rounded-[28px] overflow-hidden p-7 md:p-10 flex flex-col shadow-[0_24px_64px_rgba(61,28,8,0.25)]"
+              onClick={() => router.push(box.href)}
+              className="relative rounded-[28px] overflow-hidden p-7 md:p-10 flex flex-col shadow-[0_24px_64px_rgba(61,28,8,0.25)] cursor-pointer transition-transform duration-500 hover:-translate-y-2"
               style={{ background: bg }}
             >
               <span
@@ -92,15 +95,18 @@ export default function Combos() {
               >
                 🚚 Free delivery
               </span>
-              <StockBadge itemKey={box.key} className="absolute top-6 left-6 z-10" />
-              {box.key === "squadduo" && (
-                <span
-                  className="absolute top-6 left-6 z-10 rounded-full px-3 py-1 text-[0.62rem] font-black uppercase tracking-[0.14em]"
-                  style={{ background: SD.glow, color: SD.ink, boxShadow: "0 0 18px rgba(120,255,170,0.6)" }}
-                >
-                  NEW
-                </span>
-              )}
+              <div className="absolute top-6 left-6 z-10 flex flex-col items-start gap-2">
+                <BestsellerBadge itemKey={box.key} />
+                <StockBadge itemKey={box.key} />
+                {box.key === "squadduo" && (
+                  <span
+                    className="rounded-full px-3 py-1 text-[0.62rem] font-black uppercase tracking-[0.14em]"
+                    style={{ background: SD.glow, color: SD.ink, boxShadow: "0 0 18px rgba(120,255,170,0.6)" }}
+                  >
+                    NEW
+                  </span>
+                )}
+              </div>
 
               <Link href={box.href} aria-label={`View ${box.name}`} className="block mx-auto w-full max-w-[360px]">
                 <GiftBoxVisual className="aspect-square" jars={jars} />
@@ -142,7 +148,10 @@ export default function Combos() {
                     View
                   </Link>
                   <button
-                    onClick={() => add(box)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      add(box);
+                    }}
                     disabled={adding || isSoldOut(box.key)}
                     className={`px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 hover:scale-105 disabled:opacity-60 ${btn}`}
                   >

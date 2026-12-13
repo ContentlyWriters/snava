@@ -86,8 +86,8 @@ export default function Navbar() {
           During a sale (lib/sale.ts) it promotes the sale instead of SNAVA10,
           because SNAVA10 can't be combined with the sale discount.
           It switches back to SNAVA10 by itself when the sale ends. */}
-      {/* Spoonsday (14–20 Dec): green bar on every page instead of the bar below. */}
-      <SpoonsdayBar />
+      {/* Spoonsday (14–20 Dec): green bar on the home page instead of the bar below. */}
+      {isHome && <SpoonsdayBar />}
 
       {isHome && !isSpoonsdayLive() && (
         <div
@@ -114,7 +114,7 @@ export default function Navbar() {
       )}
 
       <nav
-        className={`fixed ${isHome || isSpoonsdayLive() ? "top-9" : "top-0"} left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 transition-all duration-300 ${
+        className={`fixed ${isHome ? "top-9" : "top-0"} left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5 transition-all duration-300 ${
           scrolled
             ? "bg-[#F3ECE2]/90 backdrop-blur-md border-b border-[#6F371E]/10"
             : "bg-transparent"

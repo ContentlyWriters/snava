@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SD, isSpoonsdayLive } from "@/lib/spoonsday";
+import { SD, SPOONSDAY, isSpoonsdayLive } from "@/lib/spoonsday";
 
 /** Green top announcement bar on every page while Spoonsday is live. */
 export default function SpoonsdayBar() {
@@ -10,7 +10,7 @@ export default function SpoonsdayBar() {
       style={{ background: `linear-gradient(90deg, ${SD.green}, ${SD.glow}, ${SD.green})` }}
     >
       <Link href="/#combos" className="text-[10px] md:text-xs font-bold tracking-wide whitespace-nowrap" style={{ color: SD.ink }}>
-        SPOONSDAY<span className="hidden sm:inline"> · Free stickers in every box</span> · Free delivery on 2 jars · Win a movie ticket* →
+        🎟️ SPOONSDAY: Win a movie ticket*<span className="hidden md:inline"> · Free stickers in every box · Free delivery on 2 jars</span> · Code {SPOONSDAY.code} →
       </Link>
     </div>
   );

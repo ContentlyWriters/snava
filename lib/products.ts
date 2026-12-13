@@ -125,7 +125,7 @@ export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {};
 export const FEW_LEFT: CatalogItem["key"][] = ["giftbox", "cacaobox", "cacao"];
 
 // Products marked "Bestseller" on the site.
-export const BESTSELLERS: CatalogItem["key"][] = ["desert"];
+export const BESTSELLERS: CatalogItem["key"][] = ["desert", "cacaobox"];
 
 /** True when STOCK_LEFT says this product has 0 left. */
 export function isSoldOut(key: CatalogItem["key"]): boolean {
