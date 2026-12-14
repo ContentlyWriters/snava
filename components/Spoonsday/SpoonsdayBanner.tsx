@@ -99,11 +99,11 @@ export default function SpoonsdayBanner() {
 
           <div className="flex flex-wrap items-center gap-5">
             <Link
-              href="/#combos"
+              href="/#products"
               className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-black uppercase tracking-widest transition-transform duration-300 hover:scale-105"
               style={{ background: SD.green, color: SD.ink, boxShadow: "0 0 28px rgba(40,220,110,0.45)" }}
             >
-              Shop Combos →
+              Shop Now →
             </Link>
             <Countdown to={live ? SPOONSDAY.endsAt : SPOONSDAY.startsAt} />
           </div>
