@@ -344,7 +344,7 @@ export default function ProductPage() {
               style={{ color: "#8FD4F1" }}
             >
               {onSale ? (
-                <><span>{SALE.emoji}</span> {SALE.name}: biggest sale of the year, price drops automatically</>
+                <><span>{SALE.emoji}</span> {SALE.name}: {SALE.tagline}</>
               ) : (
                 <><span>🎉</span> New Customer? Use SNAVA10 for 10% Off</>
               )}
@@ -458,7 +458,7 @@ export default function ProductPage() {
               style={{ color: "#8FD4F1" }}
             >
               {onSale ? (
-                <><span>{SALE.emoji}</span> {SALE.name}: biggest sale of the year, price drops automatically</>
+                <><span>{SALE.emoji}</span> {SALE.name}: {SALE.tagline}</>
               ) : (
                 <><span>🎉</span> New Customer? Use SNAVA10 for 10% Off</>
               )}

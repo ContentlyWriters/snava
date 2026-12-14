@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SALE, formatINR, isSaleActive, maxSalePctOffMrp, salePrice } from "@/lib/sale";
 import { BESTSELLERS, CACAO_BOX, DESERT_CACAO, EARTH_CRUNCH, GIFT_BOX, SMOKED_CACAO, STOCK_LEFT } from "@/lib/products";
 import SaleCountdown from "@/components/Shop/SaleCountdown";
+import { isSpoonsdayLive } from "@/lib/spoonsday";
 
 // Homepage sale banner (black + red Black Friday look). The file keeps its old
 // name so the homepage import doesn't change. It shows only while the sale in
@@ -12,7 +13,8 @@ const RED = "#E11D2E";
 const ITEMS = [DESERT_CACAO, SMOKED_CACAO, EARTH_CRUNCH, CACAO_BOX, GIFT_BOX];
 
 export default function DiwaliBanner() {
-  if (!isSaleActive()) return null;
+  // Spoonsday has its own banner (components/Spoonsday/SpoonsdayBanner).
+  if (!isSaleActive() || isSpoonsdayLive()) return null;
 
   return (
     <section className="px-5 md:px-12 pt-10 md:pt-14 max-w-7xl mx-auto" aria-label={SALE.name}>

@@ -10,25 +10,30 @@
 // Everything sale-related on the site (prices, badges, the announcement bar,
 // the homepage sale banner) switches on and off by itself at startsAt/endsAt.
 //
-// Black Friday 2026: flat ₹50 off every single jar, ₹50 off each combo box, and
-// free delivery from ₹400 instead of ₹440. Both match automatic discounts in
-// Shopify Admin with the same dates.
+// Spoonsday 2026 (14–20 Dec): 10% off everything (jars and combos). Matches the
+// Shopify automatic discount "Spoonsday – 10% off everything (auto, till 20 Dec)"
+// with the same dates. Free delivery stays at ₹440.
+// (Black Friday 2026 used flatOff/comboFlatOff: ₹50 off, free delivery from ₹400.)
 
-import { BOX_HANDLES, CACAO_BOX, DESERT_CACAO, EARTH_CRUNCH, FREE_SHIPPING_THRESHOLD, GIFT_BOX, SMOKED_CACAO } from "@/lib/products";
+import { BOX_HANDLES, CACAO_BOX, CRUNCH_BOX, DESERT_CACAO, EARTH_CRUNCH, FREE_SHIPPING_THRESHOLD, GIFT_BOX, SMOKED_CACAO } from "@/lib/products";
 
 export const SALE = {
-  name: "Black Friday Sale",
-  /** Rupees off each single jar. */
+  name: "Spoonsday",
+  /** Percent off every item (0.10 = 10%). When set, it is used instead of the flat amounts below. */
+  pctOff: 0.1 as number | null,
+  /** Rupees off each single jar (used when pctOff is null). */
   flatOff: 50,
-  /** Rupees off each combo box (The Classic Duo, The Chocoholic Box). */
+  /** Rupees off each combo box (used when pctOff is null). */
   comboFlatOff: 50,
   /** Free delivery from this order amount while the sale runs (normally ₹440). */
-  freeShippingFrom: 400,
-  emoji: "🖤",
-  startsAt: new Date("2026-11-25T18:30:00Z"), // 26 Nov 2026, 12:00 AM IST
-  endsAt: new Date("2026-11-30T18:29:59Z"), // 30 Nov 2026, 11:59 PM IST
-  endsLabel: "30 Nov, 11:59 PM",
-} as const;
+  freeShippingFrom: 440,
+  emoji: "🥄",
+  /** Short line shown on the jar pages during the sale. */
+  tagline: "extra 10% off, already applied to this price",
+  startsAt: new Date("2026-12-13T18:30:00Z"), // 14 Dec 2026, 12:00 AM IST
+  endsAt: new Date("2026-12-20T18:29:59Z"), // 20 Dec 2026, 11:59 PM IST
+  endsLabel: "20 Dec, 11:59 PM",
+};
 
 /** Order amount (after discounts) from which delivery is free right now. */
 export function freeShippingThreshold(now: Date = new Date()): number {
@@ -39,10 +44,11 @@ export function isSaleActive(now: Date = new Date()): boolean {
   return now >= SALE.startsAt && now <= SALE.endsAt;
 }
 
-const COMBO_PRICES: number[] = [GIFT_BOX.price, CACAO_BOX.price];
+const COMBO_PRICES: number[] = [GIFT_BOX.price, CACAO_BOX.price, CRUNCH_BOX.price];
 
-/** Rupees off one item: ₹40 for a combo box, ₹50 for a single jar. */
+/** Rupees off one item: pctOff of the price (to the paisa), or the flat amount. */
 export function saleOff(price: number, handle?: string): number {
+  if (SALE.pctOff) return Math.round(price * SALE.pctOff * 100) / 100;
   const isCombo = handle ? BOX_HANDLES.includes(handle) : COMBO_PRICES.includes(price);
   return isCombo ? SALE.comboFlatOff : SALE.flatOff;
 }
@@ -76,6 +82,6 @@ export function pctOffMrp(mrp: number, pay: number): number {
 /** Biggest % off MRP across the range during the sale ("Up to 46% off MRP"). */
 export function maxSalePctOffMrp(): number {
   return Math.max(
-    ...[EARTH_CRUNCH, SMOKED_CACAO, DESERT_CACAO, GIFT_BOX, CACAO_BOX].map((it) => pctOffMrp(it.mrp, salePrice(it.price)))
+    ...[EARTH_CRUNCH, SMOKED_CACAO, DESERT_CACAO, GIFT_BOX, CACAO_BOX, CRUNCH_BOX].map((it) => pctOffMrp(it.mrp, salePrice(it.price)))
   );
 }

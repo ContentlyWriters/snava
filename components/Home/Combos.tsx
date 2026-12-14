@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import GiftBoxVisual from "@/components/Shop/GiftBoxVisual";
 import PriceTag from "@/components/Shop/PriceTag";
+import { effectivePrice, formatINR } from "@/lib/sale";
 import { BestsellerBadge, StockBadge } from "@/components/Shop/StockBadge";
 import { useAddToCart } from "@/components/Shop/useAddToCart";
 import {
@@ -78,8 +79,8 @@ export default function Combos() {
 
       <div className={`grid grid-cols-1 md:grid-cols-2 ${combos.length === 3 ? "lg:grid-cols-3" : ""} gap-5`}>
         {combos.map(({ box, jars, bg, accent, btn }) => {
-          const separately = jars[0].price + jars[1].price;
-          const saving = separately - box.price;
+          const separately = effectivePrice(jars[0].price) + effectivePrice(jars[1].price);
+          const saving = Math.round((separately - effectivePrice(box.price)) * 100) / 100;
           const adding = addingKey === box.key;
           return (
             <div
@@ -122,7 +123,7 @@ export default function Combos() {
               </p>
               {saving > 0 && (
                 <p className="text-sm font-semibold mb-6" style={{ color: accent }}>
-                  ₹{saving} less than buying the jars separately
+                  {formatINR(saving)} less than buying the jars separately
                 </p>
               )}
 
