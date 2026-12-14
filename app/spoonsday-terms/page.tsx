@@ -23,13 +23,13 @@ const SECTIONS: { title: string; points: string[] }[] = [
     ],
   },
   {
-    title: "2. Code SPOON10",
+    title: "2. Extra 10% off",
     points: [
-      "Gives an extra 10% off the selling price of products and combos on snava.in.",
+      "An extra 10% off the selling price of products and combos on snava.in, applied automatically at checkout. No code needed.",
       "Valid from 14 to 20 December 2026.",
-      "Cannot be combined with any other discount code.",
+      "Cannot be combined with any other discount code. The code SPOON10 gives the same 10% and does not add on top.",
       "Not valid on orders already placed.",
-      "Snava may withdraw the code if it is misused.",
+      "Snava may withdraw the offer if it is misused.",
     ],
   },
   {

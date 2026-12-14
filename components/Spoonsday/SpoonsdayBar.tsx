@@ -10,7 +10,7 @@ export default function SpoonsdayBar() {
       style={{ background: SD.green }}
     >
       <Link href="/#combos" className="text-[10px] md:text-xs font-bold tracking-wide whitespace-nowrap" style={{ color: SD.ink }}>
-        🎟️ SPOONSDAY: Win a movie ticket*<span className="hidden md:inline"> · Free stickers in every box · Free delivery on 2 jars</span> · Code {SPOONSDAY.code} →
+        🎟️ SPOONSDAY: Win a movie ticket*<span className="hidden md:inline"> · Free stickers in every box · Free delivery on 2 jars</span> · <span className="md:hidden">10% off auto →</span><span className="hidden md:inline">Extra 10% off, no code needed →</span>
       </Link>
       <Link
         href={SPOONSDAY.termsPath}

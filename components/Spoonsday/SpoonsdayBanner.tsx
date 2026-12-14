@@ -93,7 +93,7 @@ export default function SpoonsdayBanner() {
               </li>
             ))}
             <li className="rounded-full px-3 py-1.5 font-bold" style={{ border: `1px dashed ${SD.glow}`, color: SD.glow }}>
-              Extra 10% off: {SPOONSDAY.code}
+              Extra 10% off · applied automatically
             </li>
           </ul>
 
