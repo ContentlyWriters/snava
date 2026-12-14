@@ -152,8 +152,8 @@ export default function SpoonsdayBanner() {
                 <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] mt-1">Movie night on us</p>
                 <div className="mt-4 flex items-end justify-between">
                   <div>
-                    <p className="text-[0.55rem] uppercase tracking-[0.2em] opacity-70">Voucher worth</p>
-                    <p className="font-black text-2xl leading-none">₹500</p>
+                    <p className="text-[0.55rem] uppercase tracking-[0.2em] opacity-70">Your chance to</p>
+                    <p className="font-black text-2xl leading-none">WIN 🍿</p>
                   </div>
                   <p className="text-[0.55rem] uppercase tracking-[0.2em] opacity-70 text-right">
                     14–20 Dec
