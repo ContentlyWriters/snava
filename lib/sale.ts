@@ -18,7 +18,7 @@
 import { BOX_HANDLES, CACAO_BOX, CRUNCH_BOX, DESERT_CACAO, EARTH_CRUNCH, FREE_SHIPPING_THRESHOLD, GIFT_BOX, SMOKED_CACAO } from "@/lib/products";
 
 export const SALE = {
-  name: "Limited-time offer",
+  name: "Year-End Sale",
   /** Percent off every item (0.10 = 10%). When set, it is used instead of the flat amounts below. */
   pctOff: 0.1 as number | null,
   /** Rupees off each single jar (used when pctOff is null). */

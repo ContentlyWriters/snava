@@ -104,7 +104,7 @@ export default function Navbar() {
               className="text-[10.5px] md:text-xs font-semibold tracking-wide"
               style={{ color: "#FED68C" }}
             >
-              {SALE.emoji} <span className="font-bold">EXTRA {Math.round((SALE.pctOff ?? 0) * 100)}% OFF</span> on everything<span className="hidden md:inline"> · applied automatically, no code needed</span> →
+              {SALE.emoji} <span className="font-bold">{SALE.name.toUpperCase()}: EXTRA {Math.round((SALE.pctOff ?? 0) * 100)}% OFF</span> on everything<span className="hidden md:inline"> · applied automatically, no code needed</span> →
             </Link>
           ) : (
             <p
