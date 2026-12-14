@@ -11,11 +11,11 @@ import {
   EARTH_CRUNCH,
   GIFT_BOX,
   SMOKED_CACAO,
-  SQUAD_DUO,
+  CRUNCH_BOX,
+  NEW_ITEMS,
   isSoldOut,
   type CatalogItem,
 } from "@/lib/products";
-import { SD, isSpoonsdayLive } from "@/lib/spoonsday";
 
 // Homepage "Combos" section: the two 2-jar boxes, sitting under the single
 // jars in "The Lineup". Prices come from lib/products.ts, so they always
@@ -43,22 +43,22 @@ const COMBOS: {
   },
 ];
 
-// Spoonsday (14–20 Dec): Chocoholic Box, Squad Duo in the middle, then Classic Duo.
-const SQUAD_COMBO: (typeof COMBOS)[number] = {
-  box: SQUAD_DUO,
+// The Crunch Box (Desert Cacao + Earth Crunch).
+const CRUNCH_COMBO: (typeof COMBOS)[number] = {
+  box: CRUNCH_BOX,
   jars: [DESERT_CACAO, EARTH_CRUNCH],
-  bg: `linear-gradient(160deg, ${SD.bgFrom} 0%, ${SD.bgTo} 100%)`,
-  accent: SD.green,
-  btn: "bg-[#28DC6E] text-[#080E0A] hover:bg-[#78FFAA]",
+  bg: "#A2452B",
+  accent: "#F3ECE2",
+  btn: "bg-[#F3ECE2] text-[#3d1c08] hover:bg-[#FED68C]",
 };
+
+// Order on the homepage: Chocoholic Box, The Crunch Box, The Classic Duo.
+const ALL_COMBOS = [COMBOS[1], CRUNCH_COMBO, COMBOS[0]];
 
 export default function Combos() {
   const { add, addingKey } = useAddToCart();
   const router = useRouter();
-  const spoonsday = isSpoonsdayLive();
-  const combos = spoonsday
-    ? [COMBOS[1], ...(SQUAD_DUO.variantId ? [SQUAD_COMBO] : []), COMBOS[0]]
-    : COMBOS;
+  const combos = ALL_COMBOS;
 
   return (
     <section id="combos" className="pb-16 px-5 md:px-12 max-w-7xl mx-auto">
@@ -97,10 +97,10 @@ export default function Combos() {
               <div className="absolute top-6 left-6 z-10 flex flex-col items-start gap-2">
                 <BestsellerBadge itemKey={box.key} />
                 <StockBadge itemKey={box.key} />
-                {box.key === "squadduo" && (
+                {NEW_ITEMS.includes(box.key) && (
                   <span
                     className="rounded-full px-3 py-1 text-[0.62rem] font-black uppercase tracking-[0.14em]"
-                    style={{ background: SD.glow, color: SD.ink, boxShadow: "0 0 18px rgba(120,255,170,0.6)" }}
+                    style={{ background: "#F3ECE2", color: "#3d1c08", boxShadow: "0 6px 18px rgba(0,0,0,0.25)" }}
                   >
                     NEW
                   </span>
@@ -111,16 +111,6 @@ export default function Combos() {
                 <GiftBoxVisual className="aspect-square" jars={jars} />
               </Link>
 
-              <div className="flex flex-wrap gap-2 mt-2">
-                {box.key === "squadduo" && (
-                  <span
-                    className="inline-flex items-center rounded-full px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em]"
-                    style={{ border: `1px solid ${SD.glow}`, color: SD.glow }}
-                  >
-                    LIMITED · 14–20 Dec only
-                  </span>
-                )}
-              </div>
               <h3
                 className="font-[family-name:var(--font-playfair)] font-black text-[#F3ECE2] leading-none mt-2 mb-2"
                 style={{ fontSize: "clamp(1.9rem,3.2vw,2.6rem)" }}

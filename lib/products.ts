@@ -5,7 +5,7 @@
 // Admin if you ever change a price.
 
 export interface CatalogItem {
-  key: "earth" | "cacao" | "desert" | "giftbox" | "cacaobox" | "squadduo";
+  key: "earth" | "cacao" | "desert" | "giftbox" | "cacaobox" | "crunchbox";
   name: string;
   variantId: string;
   href: string;
@@ -92,24 +92,23 @@ export const CACAO_BOX: CatalogItem = {
   facts: ["Smoked Cacao + Desert Cacao", "2 × 500g jars", "Free shipping"],
 };
 
-// Spoonsday limited box (14–20 Dec 2026): 1 × Desert Cacao + 1 × Earth Crunch.
-// Shopify bundle, so stock comes from the two jars. Shown on the site only
-// while Spoonsday is live (lib/spoonsday.ts) and only once variantId is set.
-export const SQUAD_DUO: CatalogItem = {
-  key: "squadduo",
-  name: "Squad Duo (Limited)",
+// Shopify fixed bundle: 1 × Desert Cacao + 1 × Earth Crunch (launched as
+// "Squad Duo" for Spoonsday, now a regular combo). Stock comes from the jars.
+export const CRUNCH_BOX: CatalogItem = {
+  key: "crunchbox",
+  name: "The Crunch Box",
   variantId: "gid://shopify/ProductVariant/68967089602866",
-  href: "/products/squad-duo",
+  href: "/products/crunch-box",
   price: 529, // ₹39 less than the two jars (269 + 299), same as the other combos
   mrp: 868,
   size: "2 × 500g",
   image: "/squad-duo.png",
-  tagline: "Desert Cacao + Earth Crunch. Your Spoonsday squad.",
+  tagline: "Two kinds of crunch. One box.",
   facts: ["Desert Cacao + Earth Crunch", "2 × 500g jars", "Free shipping"],
 };
 
 // Shopify handles of the 2-jar boxes (the cart shows "2 × 500g" for these).
-export const BOX_HANDLES = ["snava-gift-box", "chocoholic-box", "squad-duo-limited", "squad-duo"];
+export const BOX_HANDLES = ["snava-gift-box", "chocoholic-box", "crunch-box", "squad-duo"];
 
 // Shopify's real shipping rule (Settings → Shipping): orders of ₹440 or more
 // ship free, otherwise ₹79. Any two jars or a box clear this, even with the
@@ -119,10 +118,16 @@ export const SHIPPING_CHARGE = 79;
 
 // "Only N left" shown on the site. Update these by hand as stock sells
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
-export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {};
+export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
+  giftbox: 5, // The Classic Duo
+  cacaobox: 5, // The Chocoholic Box
+};
 
 // Products that show a "Few left" badge (no number). Remove a key to hide it.
-export const FEW_LEFT: CatalogItem["key"][] = ["giftbox", "cacao"];
+export const FEW_LEFT: CatalogItem["key"][] = ["cacao"];
+
+// Products with a "NEW" tag on the combo cards.
+export const NEW_ITEMS: CatalogItem["key"][] = ["crunchbox"];
 
 // Products marked "Bestseller" on the site.
 export const BESTSELLERS: CatalogItem["key"][] = ["desert", "cacaobox"];
@@ -143,6 +148,6 @@ export function maxPerOrder(variantId: string): number {
 
 /** True when the catalogue product with this Shopify variant ID is sold out. */
 export function isVariantSoldOut(variantId: string): boolean {
-  const item = [EARTH_CRUNCH, SMOKED_CACAO, DESERT_CACAO, GIFT_BOX, CACAO_BOX].find((i) => i.variantId === variantId);
+  const item = [EARTH_CRUNCH, SMOKED_CACAO, DESERT_CACAO, GIFT_BOX, CACAO_BOX, CRUNCH_BOX].find((i) => i.variantId === variantId);
   return item ? isSoldOut(item.key) : false;
 }

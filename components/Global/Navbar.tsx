@@ -30,6 +30,10 @@ const productItems = [
     name: "The Chocoholic Box",
     href: "/products/chocoholic-box",
   },
+  {
+    name: "The Crunch Box",
+    href: "/products/crunch-box",
+  },
 ];
 
 export default function Navbar() {
