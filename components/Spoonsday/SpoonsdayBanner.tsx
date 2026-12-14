@@ -82,28 +82,9 @@ export default function SpoonsdayBanner() {
             <br />
             <span style={{ color: SD.text, textShadow: "none" }}>movie ticket</span> 🎟️
           </h2>
-          <p className="text-sm md:text-base mb-5 max-w-md" style={{ color: "rgba(240,246,238,0.75)" }}>
-            Order any jar or combo on snava.in. Every order gets a chance to win.
+          <p className="text-sm md:text-base mb-6 max-w-md" style={{ color: "rgba(240,246,238,0.8)" }}>
+            Order anything on snava.in between <span className="font-bold" style={{ color: SD.glow }}>14–20 Dec</span>{" "}and get a chance to win a movie ticket. That&apos;s it.
           </p>
-
-          {/* how to enter */}
-          <ol className="grid gap-2 mb-6 max-w-md">
-            {[
-              "Order between 14–20 Dec",
-              "Post your Snava box on your Instagram story & tag @snava.in",
-              "Tell us your squad leader flavour, and why",
-            ].map((t, i) => (
-              <li key={t} className="flex items-start gap-3 text-[0.8rem] font-medium" style={{ color: SD.text }}>
-                <span
-                  className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[0.7rem] font-black"
-                  style={{ background: SD.green, color: SD.ink }}
-                >
-                  {i + 1}
-                </span>
-                <span className="pt-0.5">{t}</span>
-              </li>
-            ))}
-          </ol>
 
           <ul className="flex flex-wrap gap-2 mb-6 text-[0.72rem] font-semibold" style={{ color: SD.text }}>
             {["🎁 Free stickers in every box", "🚚 Free delivery on 2 jars"].map((t) => (

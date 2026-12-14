@@ -53,8 +53,7 @@ const SECTIONS: { title: string; points: string[] }[] = [
     title: "6. Win a movie ticket: how to enter",
     points: [
       "Place an order on snava.in between 14 and 20 December 2026.",
-      "After your order is delivered, post your Snava box on your Instagram story, tag @snava.in, and tell us which flavour is your squad leader and why.",
-      "Your Instagram profile or story must be visible to @snava.in so we can see your entry.",
+      "Every eligible order is entered automatically. Nothing else to do.",
     ],
   },
   {
@@ -69,8 +68,8 @@ const SECTIONS: { title: string; points: string[] }[] = [
   {
     title: "8. Winner and prize",
     points: [
-      "Snava will choose one winner based on the most creative post.",
-      "The winner will be announced on @snava.in after all Spoonsday orders are delivered, and contacted by Instagram DM.",
+      "Snava will select one winner from all eligible orders.",
+      "The winner will be announced on @snava.in after all Spoonsday orders are delivered, and contacted by phone, WhatsApp or email using the details on the order.",
       "The winner must reply within 3 days, or Snava may choose another winner.",
       "Prize: one BookMyShow e-gift voucher worth ₹500, sent digitally.",
       "The prize cannot be exchanged for cash or transferred, and is subject to BookMyShow's own terms.",

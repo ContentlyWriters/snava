@@ -1,6 +1,5 @@
 "use client";
 
-import { SpoonsdayCartLine } from "@/components/Spoonsday/SpoonsdayLine";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useCallback } from "react";
@@ -354,8 +353,6 @@ export default function CartPage() {
                   {onSale ? `${SALE.name} prices applied` : "10% off first order: SNAVA10"}
                 </span>
               </div>
-
-              <SpoonsdayCartLine />
 
               <p className="mt-4 text-center text-xs text-[#6F371E]/50">🔒 Secure checkout by Shopify</p>
             </div>
