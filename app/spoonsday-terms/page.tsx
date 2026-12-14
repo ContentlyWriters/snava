@@ -35,8 +35,8 @@ const SECTIONS: { title: string; points: string[] }[] = [
   {
     title: "3. Free delivery",
     points: [
-      "Free delivery applies to orders of 2 jars or more, and to combo boxes, when paid online (UPI, card, net banking or wallet).",
-      "Cash on Delivery orders carry a ₹29 COD fee.",
+      "Free delivery applies to orders of 2 jars or more, and to combo boxes.",
+      "Cash on Delivery is available at no extra fee.",
     ],
   },
   {
