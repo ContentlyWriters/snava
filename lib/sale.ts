@@ -85,3 +85,8 @@ export function maxSalePctOffMrp(): number {
     ...[EARTH_CRUNCH, SMOKED_CACAO, DESERT_CACAO, GIFT_BOX, CACAO_BOX, CRUNCH_BOX].map((it) => pctOffMrp(it.mrp, salePrice(it.price)))
   );
 }
+
+/** Red badge text for the extra sale discount, e.g. "🥄 EXTRA 10% OFF". */
+export function extraOffLabel(): string {
+  return SALE.pctOff ? `${SALE.emoji} EXTRA ${Math.round(SALE.pctOff * 100)}% OFF` : `${SALE.emoji} EXTRA ₹${SALE.flatOff} OFF`;
+}

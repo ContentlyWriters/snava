@@ -1,5 +1,5 @@
 "use client";
-import { SALE, formatINR, isSaleActive, pctOffMrp, salePrice } from "@/lib/sale";
+import { SALE, extraOffLabel, formatINR, isSaleActive, salePrice } from "@/lib/sale";
 import type { CatalogItem } from "@/lib/products";
 
 interface PriceTagProps {
@@ -12,14 +12,14 @@ interface PriceTagProps {
 
 /**
  * MRP (struck) → regular price (struck, only during a sale) → price you pay.
- * During the Diwali sale this reads: MRP ₹848  ₹549  [EXTRA 15% OFF]  ₹466.65
+ * During Spoonsday this reads: MRP ₹918 [40% off] → ₹549 [EXTRA 10% OFF] → ₹494.10
  */
 export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: PriceTagProps) {
   const onSale = isSaleActive();
   const regular = item.price * qty;
   const pay = onSale ? salePrice(item.price) * qty : regular;
   const mrp = item.mrp * qty;
-  const offMrp = onSale ? pctOffMrp(mrp, pay) : Math.round(((mrp - pay) / mrp) * 100);
+  const offMrp = Math.round(((mrp - regular) / mrp) * 100);
 
   const muted = tone === "dark" ? "rgba(243,236,226,0.4)" : "rgba(111,55,30,0.5)";
   const priceColor = tone === "dark" ? "#FED68C" : "#A2452B";
@@ -38,19 +38,28 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
         </span>
         <span
           className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5"
-          style={
-            onSale
-              ? { background: "#E11D2E", color: "#ffffff" }
-              : {
-                  background: tone === "dark" ? "rgba(255,255,255,0.12)" : "rgba(74,222,128,0.12)",
-                  border: "1px solid rgba(74,222,128,0.3)",
-                  color: tone === "dark" ? "#4ade80" : "#15803d",
-                }
-          }
+          style={{
+            background: tone === "dark" ? "rgba(255,255,255,0.12)" : "rgba(74,222,128,0.12)",
+            border: "1px solid rgba(74,222,128,0.3)",
+            color: tone === "dark" ? "#4ade80" : "#15803d",
+          }}
         >
-          {onSale ? `${SALE.emoji} ${pctOffMrp(mrp, pay)}% OFF MRP` : `${offMrp}% off`}
+          {`${offMrp}% off`}
         </span>
       </div>
+      {onSale && (
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-1.5">
+          <span className="line-through text-base" style={{ color: tone === "dark" ? "rgba(243,236,226,0.55)" : "rgba(111,55,30,0.6)" }}>
+            {formatINR(regular)}
+          </span>
+          <span
+            className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5"
+            style={{ background: "#E11D2E", color: "#ffffff" }}
+          >
+            {extraOffLabel()}
+          </span>
+        </div>
+      )}
       <div className="flex items-baseline gap-3">
         <span
           className="font-[family-name:var(--font-playfair)] font-bold leading-none"
