@@ -120,7 +120,7 @@ export const SHIPPING_CHARGE = 79;
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
 export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
   giftbox: 5, // The Classic Duo
-  cacaobox: 5, // The Chocoholic Box
+  cacaobox: 3, // The Chocoholic Box
 };
 
 // Products that show a "Few left" badge (no number). Remove a key to hide it.
