@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import Navbar from "@/components/Global/Navbar";
 import Footer from "@/components/Global/Footer";
-import { SD, isSpoonsdayLive } from "@/lib/spoonsday";
+import { SD, SPOONSDAY, isSpoonsdayLive } from "@/lib/spoonsday";
 
 // Spoonsday T&C. The links to this page (top bar, cart, box pages, footer)
 // switch off by themselves after 20 Dec. The page itself stays live until the
@@ -86,6 +87,7 @@ const SECTIONS: { title: string; points: string[] }[] = [
 ];
 
 export default function SpoonsdayTermsPage() {
+  if (!SPOONSDAY.enabled) notFound();
   const live = isSpoonsdayLive();
   return (
     <>

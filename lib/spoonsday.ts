@@ -7,13 +7,15 @@
 //   - after 20 Dec 11:59 PM: all of it disappears
 
 export const SPOONSDAY = {
+  /** Off (15 Dec): Spoonsday was taken off the site. Set true to bring the bar, banner, links and T&C page back. */
+  enabled: false,
   teaserFrom: new Date("2026-12-12T18:30:00Z"), // 13 Dec 2026, 12:00 AM IST
   startsAt: new Date("2026-12-13T18:30:00Z"), // 14 Dec 2026, 12:00 AM IST
   endsAt: new Date("2026-12-20T18:29:59Z"), // 20 Dec 2026, 11:59 PM IST
   termsPath: "/spoonsday-terms",
   /** Shopify code: 10% off everything, 14–20 Dec, once per customer. */
   code: "SPOON10",
-} as const;
+};
 
 // Spoonsday colours (only used on the Spoonsday parts of the site).
 export const SD = {
@@ -26,9 +28,9 @@ export const SD = {
 } as const;
 
 export function isSpoonsdayLive(now: Date = new Date()): boolean {
-  return now >= SPOONSDAY.startsAt && now <= SPOONSDAY.endsAt;
+  return SPOONSDAY.enabled && now >= SPOONSDAY.startsAt && now <= SPOONSDAY.endsAt;
 }
 
 export function isSpoonsdayTeaser(now: Date = new Date()): boolean {
-  return now >= SPOONSDAY.teaserFrom && now < SPOONSDAY.startsAt;
+  return SPOONSDAY.enabled && now >= SPOONSDAY.teaserFrom && now < SPOONSDAY.startsAt;
 }

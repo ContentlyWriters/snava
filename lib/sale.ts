@@ -10,15 +10,15 @@
 // Everything sale-related on the site (prices, badges, the announcement bar,
 // the homepage sale banner) switches on and off by itself at startsAt/endsAt.
 //
-// Spoonsday 2026 (14–20 Dec): 10% off everything (jars and combos). Matches the
-// Shopify automatic discount "Spoonsday – 10% off everything (auto, till 20 Dec)"
-// with the same dates. Free delivery stays at ₹440.
+// Extra 10% off everything (jars and combos), 14–20 Dec 2026. Matches the
+// Shopify automatic discount "Extra 10% off" with the same dates.
+// Free delivery stays at ₹440.
 // (Black Friday 2026 used flatOff/comboFlatOff: ₹50 off, free delivery from ₹400.)
 
 import { BOX_HANDLES, CACAO_BOX, CRUNCH_BOX, DESERT_CACAO, EARTH_CRUNCH, FREE_SHIPPING_THRESHOLD, GIFT_BOX, SMOKED_CACAO } from "@/lib/products";
 
 export const SALE = {
-  name: "Spoonsday",
+  name: "Limited-time offer",
   /** Percent off every item (0.10 = 10%). When set, it is used instead of the flat amounts below. */
   pctOff: 0.1 as number | null,
   /** Rupees off each single jar (used when pctOff is null). */
@@ -27,7 +27,9 @@ export const SALE = {
   comboFlatOff: 50,
   /** Free delivery from this order amount while the sale runs (normally ₹440). */
   freeShippingFrom: 440,
-  emoji: "🥄",
+  emoji: "⚡",
+  /** Show the big homepage sale banner (components/Home/DiwaliBanner). */
+  showBanner: false,
   /** Short line shown on the jar pages during the sale. */
   tagline: "extra 10% off, already applied to this price",
   startsAt: new Date("2026-12-13T18:30:00Z"), // 14 Dec 2026, 12:00 AM IST

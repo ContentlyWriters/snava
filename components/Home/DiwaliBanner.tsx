@@ -14,7 +14,7 @@ const ITEMS = [DESERT_CACAO, SMOKED_CACAO, EARTH_CRUNCH, CACAO_BOX, GIFT_BOX];
 
 export default function DiwaliBanner() {
   // Spoonsday has its own banner (components/Spoonsday/SpoonsdayBanner).
-  if (!isSaleActive() || isSpoonsdayLive()) return null;
+  if (!isSaleActive() || !SALE.showBanner || isSpoonsdayLive()) return null;
 
   return (
     <section className="px-5 md:px-12 pt-10 md:pt-14 max-w-7xl mx-auto" aria-label={SALE.name}>

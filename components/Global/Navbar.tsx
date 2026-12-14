@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ShoppingCart } from "lucide-react";
 import { getOrNullCart } from "@/lib/shopify";
-import { SALE, isSaleActive, maxSalePctOffMrp } from "@/lib/sale";
+import { SALE, isSaleActive } from "@/lib/sale";
 import SpoonsdayBar from "@/components/Spoonsday/SpoonsdayBar";
 import { isSpoonsdayLive } from "@/lib/spoonsday";
 
@@ -96,14 +96,15 @@ export default function Navbar() {
       {isHome && !isSpoonsdayLive() && (
         <div
           className="fixed top-0 left-0 right-0 z-[60] h-9 flex items-center justify-center px-4 text-center"
-          style={{ background: isSaleActive() ? "#0B0B0B" : "#3d1c08" }}
+          style={{ background: "#3d1c08" }}
         >
           {isSaleActive() ? (
             <Link
               href="/#products"
-              className="text-[10.5px] md:text-xs font-semibold tracking-wide text-white"
+              className="text-[10.5px] md:text-xs font-semibold tracking-wide"
+              style={{ color: "#FED68C" }}
             >
-              {SALE.emoji} BLACK FRIDAY<span className="hidden md:inline"> · Biggest sale of the year</span>: <span className="font-bold" style={{ color: "#FF3B3B" }}>UP TO {maxSalePctOffMrp()}% OFF MRP</span> →
+              {SALE.emoji} <span className="font-bold">EXTRA {Math.round((SALE.pctOff ?? 0) * 100)}% OFF</span> on everything<span className="hidden md:inline"> · applied automatically, no code needed</span> →
             </Link>
           ) : (
             <p
