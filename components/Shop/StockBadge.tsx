@@ -1,10 +1,10 @@
-import { BESTSELLERS, FEW_LEFT, STOCK_LEFT, type CatalogItem } from "@/lib/products";
+import { BESTSELLERS, FEW_LEFT, stockLeft, type CatalogItem } from "@/lib/products";
 
 type Key = CatalogItem["key"];
 
 /** Red "🔥 Only 4 left" pill, or a black "Sold out" pill at 0. Nothing if no number is set. */
 export function StockBadge({ itemKey, className = "" }: { itemKey: Key; className?: string }) {
-  const left = STOCK_LEFT[itemKey];
+  const left = stockLeft(itemKey);
   if (left === undefined && FEW_LEFT.includes(itemKey))
     return (
       <span

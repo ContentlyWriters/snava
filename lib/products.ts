@@ -119,12 +119,14 @@ export const SHIPPING_CHARGE = 79;
 // "Only N left" shown on the site. Update these by hand as stock sells
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
 export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
-  giftbox: 5, // The Classic Duo
-  cacaobox: 3, // The Chocoholic Box
+  cacaobox: 2, // The Chocoholic Box
+  giftbox: 3, // The Classic Duo
+  crunchbox: 4, // The Crunch Box
+  cacao: 7, // Smoked Cacao single jar
 };
 
 // Products that show a "Few left" badge (no number). Remove a key to hide it.
-export const FEW_LEFT: CatalogItem["key"][] = ["cacao"];
+export const FEW_LEFT: CatalogItem["key"][] = [];
 
 // Products with a "NEW" tag on the combo cards.
 export const NEW_ITEMS: CatalogItem["key"][] = ["crunchbox"];
@@ -132,9 +134,25 @@ export const NEW_ITEMS: CatalogItem["key"][] = ["crunchbox"];
 // Products marked "Bestseller" on the site.
 export const BESTSELLERS: CatalogItem["key"][] = ["desert", "cacaobox"];
 
-/** True when STOCK_LEFT says this product has 0 left. */
+// Timed stock changes (checked in the visitor's browser, newest match wins).
+// 16 Dec 2026: Chocoholic Box off sale 5–7 PM IST, then back with 1 left.
+export const STOCK_SCHEDULE: { key: CatalogItem["key"]; from: Date; to?: Date; left: number }[] = [
+  { key: "cacaobox", from: new Date("2026-12-16T11:30:00Z"), to: new Date("2026-12-16T13:30:00Z"), left: 0 }, // 5 PM → 7 PM: sold out
+  { key: "cacaobox", from: new Date("2026-12-16T13:30:00Z"), left: 1 }, // from 7 PM: only 1 left
+];
+
+/** Units left to show for a product right now (undefined = no badge). */
+export function stockLeft(key: CatalogItem["key"], now: Date = new Date()): number | undefined {
+  let left = STOCK_LEFT[key];
+  for (const s of STOCK_SCHEDULE) {
+    if (s.key === key && now >= s.from && (!s.to || now < s.to)) left = s.left;
+  }
+  return left;
+}
+
+/** True when this product has 0 left right now. */
 export function isSoldOut(key: CatalogItem["key"]): boolean {
-  return STOCK_LEFT[key] === 0;
+  return stockLeft(key) === 0;
 }
 
 // Most of any one product a customer can buy in a single order.
