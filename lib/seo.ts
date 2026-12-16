@@ -79,7 +79,7 @@ export const WEBSITE_SCHEMA = {
 };
 
 // Google Merchant listings: shipping + return policy, taken from the Shipping
-// and Refund policy pages. Single jars pay ₹79 shipping; the combo boxes are
+// and Refund policy pages. Single jars pay ₹59 shipping; the combo boxes are
 // above the free-shipping threshold, so they ship free.
 function shippingDetails(item: CatalogItem) {
   return {

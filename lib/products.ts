@@ -111,10 +111,10 @@ export const CRUNCH_BOX: CatalogItem = {
 export const BOX_HANDLES = ["snava-gift-box", "chocoholic-box", "crunch-box", "squad-duo"];
 
 // Shopify's real shipping rule (Settings → Shipping): orders of ₹440 or more
-// ship free, otherwise ₹79. Any two jars or a box clear this, even with the
+// ship free, otherwise ₹59. Any two jars or a box clear this, even with the
 // Diwali discount applied (gift box at 15% off = ₹441.15).
 export const FREE_SHIPPING_THRESHOLD = 440;
-export const SHIPPING_CHARGE = 79;
+export const SHIPPING_CHARGE = 59;
 
 // "Only N left" shown on the site. Update these by hand as stock sells
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
