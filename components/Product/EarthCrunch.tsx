@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { addToCart } from "@/lib/shopify";
 import { track } from "@/lib/analytics";
-import { SALE, effectivePrice, extraOffLabel, formatINR, isSaleActive } from "@/lib/sale";
+import { SALE, effectivePrice, formatINR, isSaleActive, pctOffMrp } from "@/lib/sale";
 import StickyAddToCart from "@/components/Shop/StickyAddToCart";
 
 const EARTH_CRUNCH_VARIANT_GID = "gid://shopify/ProductVariant/51358572642610";
@@ -266,15 +266,9 @@ export default function ProductPage() {
                     border: "1px solid rgba(255,255,255,0.18)",
                     color: "#4ade80" }}
                 >
-                  {`${DISCOUNT_PCT}% OFF`}
+                  {`${onSale ? pctOffMrp(totalMrp, totalPrice) : DISCOUNT_PCT}% OFF`}
                 </span>
               </div>
-              {onSale && (
-                <div className="flex items-center gap-2.5 mb-1.5">
-                  <span className="line-through text-base" style={{ color: "rgba(243,236,226,0.55)" }}>{formatINR(BASE_PRICE * qty)}</span>
-                  <span className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5" style={{ background: "#E11D2E", color: "#ffffff" }}>{extraOffLabel()}</span>
-                </div>
-              )}
               <div className="flex items-baseline gap-3">
                 <span
                   className="font-[family-name:var(--font-playfair)] font-bold leading-none"
@@ -420,15 +414,9 @@ export default function ProductPage() {
                 <span className="text-[0.65rem] font-semibold uppercase tracking-widest" style={{ color: "rgba(243,236,226,0.35)" }}>MRP</span>
                 <span className="line-through text-sm" style={{ color: "rgba(243,236,226,0.35)" }}>₹{totalMrp}</span>
                 <span className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5" style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)", color: "#4ade80" }}>
-                  {`${DISCOUNT_PCT}% OFF`}
+                  {`${onSale ? pctOffMrp(totalMrp, totalPrice) : DISCOUNT_PCT}% OFF`}
                 </span>
               </div>
-              {onSale && (
-                <div className="flex items-center gap-2.5 mb-1.5">
-                  <span className="line-through text-base" style={{ color: "rgba(243,236,226,0.55)" }}>{formatINR(BASE_PRICE * qty)}</span>
-                  <span className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5" style={{ background: "#E11D2E", color: "#ffffff" }}>{extraOffLabel()}</span>
-                </div>
-              )}
               <div className="flex items-baseline gap-3">
                 <span className="font-[family-name:var(--font-playfair)] font-bold leading-none" style={{ color: "#FED68C", fontSize: "clamp(2rem, 3.5vw, 2.6rem)" }}>
                   {formatINR(totalPrice)}

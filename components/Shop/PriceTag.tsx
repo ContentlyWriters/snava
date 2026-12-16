@@ -1,5 +1,5 @@
 "use client";
-import { SALE, extraOffLabel, formatINR, isSaleActive, salePrice } from "@/lib/sale";
+import { SALE, formatINR, isSaleActive, pctOffMrp, salePrice } from "@/lib/sale";
 import type { CatalogItem } from "@/lib/products";
 
 interface PriceTagProps {
@@ -12,14 +12,14 @@ interface PriceTagProps {
 
 /**
  * MRP (struck) → regular price (struck, only during a sale) → price you pay.
- * During Spoonsday this reads: MRP ₹918 [40% off] → ₹549 [EXTRA 10% OFF] → ₹494.10
+ * MRP (struck) + % off MRP → the price you pay (sale price during a sale).
  */
 export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: PriceTagProps) {
   const onSale = isSaleActive();
   const regular = item.price * qty;
   const pay = onSale ? salePrice(item.price) * qty : regular;
   const mrp = item.mrp * qty;
-  const offMrp = Math.round(((mrp - regular) / mrp) * 100);
+  const offMrp = onSale ? pctOffMrp(mrp, pay) : Math.round(((mrp - regular) / mrp) * 100);
 
   const muted = tone === "dark" ? "rgba(243,236,226,0.4)" : "rgba(111,55,30,0.5)";
   const priceColor = tone === "dark" ? "#FED68C" : "#A2452B";
@@ -47,19 +47,6 @@ export default function PriceTag({ item, qty = 1, tone = "dark", size = "lg" }: 
           {`${offMrp}% off`}
         </span>
       </div>
-      {onSale && (
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-1.5">
-          <span className="line-through text-base" style={{ color: tone === "dark" ? "rgba(243,236,226,0.55)" : "rgba(111,55,30,0.6)" }}>
-            {formatINR(regular)}
-          </span>
-          <span
-            className="text-[0.6rem] font-bold tracking-wider uppercase rounded-full px-2.5 py-0.5"
-            style={{ background: "#E11D2E", color: "#ffffff" }}
-          >
-            {extraOffLabel()}
-          </span>
-        </div>
-      )}
       <div className="flex items-baseline gap-3">
         <span
           className="font-[family-name:var(--font-playfair)] font-bold leading-none"

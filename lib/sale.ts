@@ -31,7 +31,7 @@ export const SALE = {
   /** Show the big homepage sale banner (components/Home/DiwaliBanner). */
   showBanner: false,
   /** Short line shown on the jar pages during the sale. */
-  tagline: "extra 10% off, already applied to this price",
+  tagline: "this price is applied automatically at checkout",
   startsAt: new Date("2026-12-13T18:30:00Z"), // 14 Dec 2026, 12:00 AM IST
   endsAt: new Date("2026-12-20T18:29:59Z"), // 20 Dec 2026, 11:59 PM IST
   endsLabel: "20 Dec, 11:59 PM",
