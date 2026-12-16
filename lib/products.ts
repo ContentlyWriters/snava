@@ -119,10 +119,11 @@ export const SHIPPING_CHARGE = 59;
 // "Only N left" shown on the site. Update these by hand as stock sells
 // (delete a line to hide the badge; 0 shows "Sold out" and blocks Add to Cart).
 export const STOCK_LEFT: Partial<Record<CatalogItem["key"], number>> = {
-  cacaobox: 2, // The Chocoholic Box
-  giftbox: 3, // The Classic Duo
+  cacaobox: 3, // The Chocoholic Box
+  giftbox: 4, // The Classic Duo
   crunchbox: 4, // The Crunch Box
-  cacao: 7, // Smoked Cacao single jar
+  // Smoked Cacao single jar: not set here, it is worked out in stockLeft()
+  // as Chocoholic Box left + Classic Duo left.
 };
 
 // Products that show a "Few left" badge (no number). Remove a key to hide it.
@@ -135,14 +136,21 @@ export const NEW_ITEMS: CatalogItem["key"][] = ["crunchbox"];
 export const BESTSELLERS: CatalogItem["key"][] = ["desert", "cacaobox"];
 
 // Timed stock changes (checked in the visitor's browser, newest match wins).
-// 16 Dec 2026: Chocoholic Box off sale 5–7 PM IST, then back with 1 left.
+// 16 Dec 2026 (IST): until 7 PM Chocoholic 3 / Classic Duo 4,
+// from 7 PM Chocoholic 2 / Classic Duo 3.
 export const STOCK_SCHEDULE: { key: CatalogItem["key"]; from: Date; to?: Date; left: number }[] = [
-  { key: "cacaobox", from: new Date("2026-12-16T11:30:00Z"), to: new Date("2026-12-16T13:30:00Z"), left: 0 }, // 5 PM → 7 PM: sold out
-  { key: "cacaobox", from: new Date("2026-12-16T13:30:00Z"), left: 1 }, // from 7 PM: only 1 left
+  { key: "cacaobox", from: new Date("2026-12-16T13:30:00Z"), left: 2 }, // from 7 PM
+  { key: "giftbox", from: new Date("2026-12-16T13:30:00Z"), left: 3 }, // from 7 PM
 ];
 
 /** Units left to show for a product right now (undefined = no badge). */
 export function stockLeft(key: CatalogItem["key"], now: Date = new Date()): number | undefined {
+  // Smoked Cacao = jars in the Chocoholic Boxes + jars in the Classic Duos.
+  if (key === "cacao" && STOCK_LEFT.cacao === undefined) {
+    const choco = stockLeft("cacaobox", now);
+    const duo = stockLeft("giftbox", now);
+    if (choco !== undefined || duo !== undefined) return (choco ?? 0) + (duo ?? 0);
+  }
   let left = STOCK_LEFT[key];
   for (const s of STOCK_SCHEDULE) {
     if (s.key === key && now >= s.from && (!s.to || now < s.to)) left = s.left;
